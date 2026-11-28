@@ -34,6 +34,12 @@
   // When the slide on screen changes: 'now', 'later' (once you've moved to another slide) or 'off'
   // (see settings.js).
   const updates = () => globalThis.slidesCompanion.settings.get('liveEdits');
+  // The slides the presenter typed into during the slideshow (edit-text.js marks <html> once they
+  // have). The setting is about edits made elsewhere: their own typing is meant to be seen, so such
+  // a slide shows its new version right away, whatever the setting. Set to "off", that new version
+  // is the deck as it is by then, for the rest of the slideshow too: the one player can't hold two.
+  const typedOn = new Set();
+  const updatesOn = (slide) => (typedOn.has(slide) ? 'now' : updates());
   // While the presenter types, edit-text.js draws their typing on the slide, and nothing new loads
   // or takes over until they've stopped: a copy doing so mid-typing now and then cost a key, or the
   // place in a table's cells.
@@ -119,7 +125,8 @@
   function onResult(result) {
     if (result?.missing?.length) return giveUp(result.missing);
     const { changed = [], moved = false } = result?.shown ?? {};
-    if (updates() === 'off' || (!changed.length && !moved)) {
+    const off = updates() === 'off' && !changed.some((slide) => typedOn.has(slide));
+    if (off || (!changed.length && !moved)) {
       // Nothing to show, or edits undone.
       lastVersion = null;
       edited = null;
@@ -266,8 +273,14 @@
     }
     // Set to show edits once you've moved on: the slide on screen stays as it is.
     if (typing()) return;
-    if (updates() === 'later' && edited?.has(target)) return;
-    if (updates() === 'off') return discard();
+    const when = updatesOn(target);
+    if (when === 'later' && edited?.has(target)) return;
+    // Set to "off", the copy waits for the slideshow to be back on a slide typed into.
+    if (when === 'off') {
+      if (!typedOn.size) discard();
+      return;
+    }
+    typedOn.delete(target);
     reveal(shown, edited?.has(target));
   }
 
@@ -536,7 +549,7 @@
 
   let watching = false;
   function sync() {
-    const now = running() && updates() !== 'off' && !gaveUp;
+    const now = running() && (updates() !== 'off' || typedOn.size > 0) && !gaveUp;
     if (now === watching) return;
     watching = now;
     if (watching)
@@ -571,6 +584,7 @@
       frame.inert = false;
     }
     watching = false;
+    typedOn.clear();
     if (gaveUp) stopped(gaveUp);
     gaveUp = null;
     filmstrip.disconnect();
@@ -700,6 +714,18 @@
       // From the moment a player loads, so no edit goes unseen; and, should that be missed, soon after.
       document.addEventListener(STARTED_EVENT, sync);
       setInterval(sync, 1000);
+      new MutationObserver(() => {
+        if (!('slidesCompanionBegun' in document.documentElement.dataset)) return;
+        const slide = slideOf(shownPlayer()?.contentDocument);
+        if (!slide || typedOn.has(slide)) return;
+        typedOn.add(slide);
+        sync();
+        hinted.add(slide);
+        scheduleCheck();
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-slides-companion-begun'],
+      });
     });
   }
 

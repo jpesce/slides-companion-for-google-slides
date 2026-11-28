@@ -439,6 +439,32 @@ test('set to wait for the next slideshow, nothing changes', async ({ context }) 
   );
 });
 
+// The presenter typing on the slide on screen (Quick edit, edit-text.js), as the editor's <html>
+// says once they have, and the deck changing with it.
+async function typeOnSlide(page, slideId, word) {
+  await page.evaluate(() => (document.documentElement.dataset.slidesCompanionBegun = ''));
+  await edit(page, slideId, word);
+}
+
+for (const [option, name] of [
+  [/Once you’ve moved to another slide/, 'to show edits once you’ve moved on'],
+  [/Not until the next slideshow/, 'to wait for the next slideshow'],
+]) {
+  test(`set ${name}, what the presenter types on the slide still shows right away`, async ({
+    context,
+  }) => {
+    await choose(context, option);
+    const page = await startEditableSlideshow(context);
+    await typeOnSlide(page, SLIDE_3, 'Lisbon');
+    await replaced(page);
+    await expect(words(page, 'Lisbon')).toBeVisible();
+    // And stays when the slideshow comes back to it.
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowRight');
+    await expect(words(page, 'Lisbon')).toBeVisible();
+  });
+}
+
 // On a busy computer, Slides numbers a slide's clip paths differently each time it draws it.
 test('a slide drawn again, unedited but numbered differently, loads no new player', async ({
   context,

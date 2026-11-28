@@ -103,6 +103,26 @@
       return lines;
     }
 
+    // Every mouse move looks for the text under the pointer (the text cursor shows over it): the
+    // slide's text boxes and their lines are worked out once, until anything in the slideshow
+    // changes (an animation step, the drawing of what's typed, the window's size). Not the classes
+    // on <html>, which say where the pointer is (the text cursor's among them).
+    let found = new WeakMap();
+    const changed = () => (found = new WeakMap());
+    new MutationObserver((records) => {
+      if (records.some(({ target }) => target !== document.documentElement)) changed();
+    }).observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
+    window.addEventListener('resize', changed);
+    function remembered(key, work) {
+      if (!found.has(key)) found.set(key, work(key));
+      return found.get(key);
+    }
+
     // The text box whose text a click is on, topmost first, in a deck the presenter can edit, with
     // the editor's text input there to type into, unless the presenter turned it off in Settings.
     // Not a link's words, which open the link (see links.js), unless the presenter is already
@@ -122,9 +142,11 @@
         y >= line.top - SLACK &&
         y <= line.bottom + SLACK;
       // Anywhere in a table: its cells are for text.
-      const object = textObjects(svg)
+      const object = [...remembered(svg, textObjects)]
         .reverse()
-        .find((object) => (isTable(object) ? inside(object, event) : linesOf(object).some(on)));
+        .find((object) =>
+          isTable(object) ? inside(object, event) : remembered(object, linesOf).some(on),
+        );
       return object && typeable(object) ? object : null;
     }
 
@@ -705,7 +727,8 @@
       // End leaves just the cursor (in a table, in its first cell).
       send(box, ['End']);
       steer(box, shape, { x, y });
-      editing = { shape: id, slide };
+      editing = { shape: id, slide, was: drawingOf(shape), undone: 0 };
+      readLayout();
       // Typed into before and still waiting for the slideshow: drawn as the one typed into now.
       settling = settling.filter((other) => other.shape !== id);
       begin(false);
@@ -987,8 +1010,7 @@
     // With ⌘ or Ctrl, only the keys that change or move through the text: Slides' other shortcuts
     // open parts of the editor (a link's box with ⌘K, Find, a comment) out of sight, under the
     // slideshow, or change the slide (a new slide, a duplicate). They're kept from Slides; the
-    // browser's own (⌘F, ⌘P) still work, over the slideshow. Ctrl+Alt is AltGr on Windows, which
-    // types a letter or a sign, unlike Slides' Ctrl+Alt shortcuts.
+    // browser's own (⌘F, ⌘P) still work, over the slideshow.
     const TEXT_SHORTCUTS = [
       'a',
       'c',
@@ -1015,12 +1037,49 @@
     // Greek, Hebrew), ⌘Z or Ctrl+Z has `key` "я" but is still undo.
     const letter = (event) =>
       event.keyCode >= 65 && event.keyCode <= 90 ? String.fromCharCode(event.keyCode + 32) : null;
+    // Ctrl+Alt is AltGr on Windows, which types a sign or a letter of its own (@, €, ł), where one
+    // of Slides' Ctrl+Alt shortcuts gives the key's own letter. The keyboard's layout says which
+    // that is ("ь" for M in Russian); without it, only Latin letters and digits are shortcuts.
+    let layout = null;
+    const readLayout = () =>
+      navigator.keyboard
+        ?.getLayoutMap?.()
+        .then((map) => (layout = map))
+        .catch(() => {});
+    readLayout();
     function editorShortcut(event) {
       if (!event.metaKey && !event.ctrlKey)
         return !MAC && event.altKey && (Boolean(letter(event)) || event.key === '/');
-      if (event.ctrlKey && event.altKey && !event.metaKey) return /^[a-z0-9]$/i.test(event.key);
+      if (event.ctrlKey && event.altKey && !event.metaKey) {
+        const own = layout?.get(event.code);
+        return own ? event.key.toLowerCase() === own.toLowerCase() : /^[a-z0-9]$/i.test(event.key);
+      }
       const key = letter(event) ?? (event.key.length === 1 ? event.key.toLowerCase() : event.key);
       return !TEXT_SHORTCUTS.includes(key);
+    }
+    // Undo is the whole deck's, as in the editor: past what's been done since the click, it would
+    // undo an edit elsewhere in the deck, out of sight. So it undoes only while the box isn't as it
+    // was at the click, and redo redoes only what it undid.
+    const drawingOf = (shape) =>
+      [...shape.querySelectorAll('text')].map((t) => t.outerHTML).join('');
+    function undoKey(event) {
+      if (!(MAC ? event.metaKey : event.ctrlKey) || event.altKey) return null;
+      const key = letter(event);
+      if (key === 'z') return event.shiftKey ? 'redo' : 'undo';
+      return key === 'y' && !event.shiftKey ? 'redo' : null;
+    }
+    function undoesTooFar(event) {
+      const which = undoKey(event);
+      if (!which) return false;
+      if (which === 'redo') {
+        if (!editing.undone) return true;
+        editing.undone--;
+        return false;
+      }
+      const shape = document.getElementById(`editor-${editing.shape}`);
+      if (!shape || drawingOf(shape) === editing.was) return true;
+      editing.undone++;
+      return false;
     }
     // Tab in a table's last cell adds a row, which the drawing on the slide can't show.
     function addsRow(event) {
@@ -1072,11 +1131,13 @@
       }
       if (editorShortcut(event)) {
         event.stopImmediatePropagation();
+        held.add(event.code);
         return;
       }
-      if (addsRow(event)) {
+      if (addsRow(event) || undoesTooFar(event)) {
         event.preventDefault();
         event.stopImmediatePropagation();
+        held.add(event.code);
         return;
       }
       if (!MODIFIERS.includes(event.key)) begin();
@@ -1085,7 +1146,14 @@
       const caret = shape && caretIn(shape);
       if (caret) anchor = caret;
     }
+    // A key held back is held back as it's let go too: Slides takes its Ctrl+Alt shortcuts then,
+    // once it's sure they aren't AltGr typing.
+    const held = new Set();
     function onKeyup(event) {
+      if (held.delete(event.code)) {
+        event.stopImmediatePropagation();
+        return;
+      }
       if (!releasing || event.key !== 'Escape') return;
       releasing = false;
       navigator.keyboard?.unlock();
