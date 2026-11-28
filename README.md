@@ -20,6 +20,7 @@ https://github.com/user-attachments/assets/ec264cc1-df3a-48b8-a82a-06445b620273
 - ⏱️ **Timer:** count down in presenter view, so you finish on time.
 - 📝 **Floating notes:** your speaker notes in a small window over the slideshow, left out when you share only the slideshow.
 - ✏️ **Live edits:** changes to the deck reach a slideshow that's already running.
+- ⌨️ **Quick edit:** spotted a typo mid-talk? Click the text in the slideshow and type, everyone sees it as you go.
 - 🖼️ **Download image:** save any picture as it was added to the deck.
 
 🕊️ Free and open source. We collect no data, everything happens in your browser.

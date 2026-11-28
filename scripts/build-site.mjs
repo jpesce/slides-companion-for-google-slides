@@ -267,7 +267,8 @@ const POSTER_AT = 4.1;
 // npm run demo:finish's master, lighter than the README's copy for its size.
 async function pictures() {
   const { chromium } = await import('@playwright/test');
-  const { SCREENSHOTS, PLATE, PRESENTER, image, crop } = await import('./demo/screenshots.mjs');
+  const { SCREENSHOTS, PLATE, PRESENTER, SLIDESHOW, image, crop } =
+    await import('./demo/screenshots.mjs');
   const shot = (name) => SCREENSHOTS.find((s) => s.name === name);
   const NOTES = { width: 480, height: 600 };
   // name, what it shows, and its width and height on a wide screen.
@@ -276,6 +277,19 @@ async function pictures() {
     ['spotlight', shot('spotlight'), PLATE.width, PLATE.height],
     ['links', shot('links'), PLATE.width, PLATE.height],
     ['live-edits', shot('liveEdits'), PLATE.width, PLATE.height],
+    // Typing on the slide in the slideshow, mid-number with the cursor showing: close up on the
+    // card typed into, as Live edits' tile above shows the same slide whole.
+    [
+      'quick-edit',
+      {
+        size: SLIDESHOW,
+        scene: image('ui/quick-12.png', SLIDESHOW),
+        from: [40, 200],
+        across: 1000,
+      },
+      PLATE.width,
+      PLATE.height,
+    ],
     // Half as wide: the countdown with the slide under it, down to the gap above the next ones,
     // and the bar's grey remainder showing, so it reads as nearly done, not done.
     [

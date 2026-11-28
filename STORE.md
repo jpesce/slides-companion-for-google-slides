@@ -34,6 +34,9 @@ Only have one screen? Presenter view floats on top of your full-screen slideshow
 ✏️ LIVE EDITS
 Changes to the deck show up in a slideshow that’s already running, whether you made them or someone else did. Handy for a deck on an office TV: start the slideshow from the editor on the TV, and edits appear within seconds. A “Publish to the web” link can take 30 to 60 minutes to update.
 
+⌨️ QUICK EDIT
+Spotted a typo mid-talk, or filling in the group’s answers? Click the text on your slide during the slideshow and type, in a text box, a shape or a table. Everyone sees it as you type, and it’s saved in the deck. Press Esc and the slideshow carries on. Your clicker still moves the slides along.
+
 🔎 ZOOM & SCROLL
 Zoom in on a detail with your trackpad, mouse wheel or the + and - keys. An accidental swipe on the trackpad won’t skip a slide.
 

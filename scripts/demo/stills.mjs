@@ -3,13 +3,15 @@
 // - slides/: every slide of the demo deck as vector art. Slides' export turns text into outlines, so
 //   After Effects needs neither the deck's fonts nor a browser.
 // - ui/: each state of the interface the video shows (Spotlight, a link's page, presenter view and
-//   its timer menu, floating notes, the editor as someone types), as screenshots at 4×, and ui.json:
-//   where each thing clicked is, in CSS pixels of its window, for the edit to move the pointer there.
+//   its timer menu, floating notes, the editor as someone types, typing on the slide itself), as
+//   screenshots at 4×, and ui.json: where each thing clicked is, in CSS pixels of its window, for
+//   the edit to move the pointer there.
 // - layers/: a screen in parts, for the edit to move each one (layers.mjs).
 // The edit draws the pointer and the motion between states; the extension's own motion is instant or
 // a short fade, which the edit rebuilds from spotlight.css.
 //   node scripts/demo/stills.mjs            (all three; `slides`, `ui` or `layers` for one)
-//   node scripts/demo/stills.mjs ui live    (one part of ui/: spotlight, links, timer, notes, live)
+//   node scripts/demo/stills.mjs ui live    (one part of ui/: spotlight, links, timer, notes, live,
+//                                            quick)
 //   node scripts/demo/stills.mjs layers timer
 import fs from 'node:fs';
 import path from 'node:path';
@@ -381,6 +383,38 @@ async function liveEdits(context, ui) {
   await editor.close();
 }
 
+// Quick edit on the same slide: in the slideshow, a double-click on the number chooses it, and 129
+// is typed over it, as the audience sees it. Then Esc, and the number is put back in the editor.
+async function quickEdit(page, ui) {
+  await toSlideInEditor(page, SLIDES.liveEdits);
+  await startSlideshow(page, LIVE_NUMBER);
+  const number = show(page).locator(`[id="${LIVE_NUMBER}"]`);
+  ui.quick = { number: await box(number) };
+  const n = centreOf(ui.quick.number);
+  await page.mouse.move(n.x, n.y);
+  await sleep(300);
+  await shoot(page, 'quick');
+  await page.mouse.dblclick(n.x, n.y);
+  await sleep(600);
+  await shoot(page, 'quick-selected');
+  for (const typed of ['1', '12', '129']) {
+    await page.keyboard.type(typed.at(-1));
+    await sleep(400);
+    await shoot(page, `quick-${typed}`);
+  }
+  await page.keyboard.press('Escape');
+  await sleep(800);
+  await shoot(page, 'quick-done');
+  await endSlideshow(page);
+  const inEditor = page.locator(`#workspace [id="editor-${LIVE_NUMBER}"]`);
+  await inEditor.dblclick();
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.type('128');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await sleep(3000);
+}
+
 // Every part of ui/, or only the one named; ui.json keeps what the other parts measured before.
 export async function ui(only) {
   fs.mkdirSync(UI, { recursive: true });
@@ -390,6 +424,7 @@ export async function ui(only) {
     timer: (page, context, shots) => timer(page, context, shots),
     notes: (page, context, shots) => floatingNotes(page, context, shots),
     live: (page, context, shots) => liveEdits(context, shots),
+    quick: (page, context, shots) => quickEdit(page, shots),
   };
   if (only && !parts[only]) throw new Error(`No part "${only}": ${Object.keys(parts).join(', ')}`);
   const json = path.join(UI, 'ui.json');
