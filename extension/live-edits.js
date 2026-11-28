@@ -34,6 +34,10 @@
   // When the slide on screen changes: 'now', 'later' (once you've moved to another slide) or 'off'
   // (see settings.js).
   const updates = () => globalThis.slidesCompanion.settings.get('liveEdits');
+  // While the presenter types, edit-text.js draws their typing on the slide, and nothing new loads
+  // or takes over until they've stopped: a copy doing so mid-typing now and then cost a key, or the
+  // place in a table's cells.
+  const typing = () => 'slidesCompanionEditing' in document.documentElement.dataset;
   const state = (frame) => frame.dataset.slidesCompanionPlayer ?? 'shown';
   const players = () => [...document.querySelectorAll(PLAYER)];
   const shownPlayer = () => players().find((frame) => state(frame) === 'shown') ?? null;
@@ -127,6 +131,7 @@
       if (copy && !copy.revealing) discard();
       return scheduleCheck();
     }
+    if (typing()) return scheduleCheck();
     edited = new Set(changed);
     const { loading } = result;
     if (copy && loading && !loading.changed.length && !loading.moved) return;
@@ -260,6 +265,7 @@
       return;
     }
     // Set to show edits once you've moved on: the slide on screen stays as it is.
+    if (typing()) return;
     if (updates() === 'later' && edited?.has(target)) return;
     if (updates() === 'off') return discard();
     reveal(shown, edited?.has(target));
@@ -458,10 +464,7 @@
     frame.dataset.slidesCompanionPlayer = 'shown';
     shown.dataset.slidesCompanionPlayer = 'replaced';
     frame.style.pointerEvents = '';
-    // Not while the presenter types on the slide (edit-text.js marks the box on <html>): the keys
-    // stay in the text, as an input method would end what it's composing on losing them. Typing
-    // done, they go to the player on screen.
-    if (!('slidesCompanionEditing' in document.documentElement.dataset)) frame.focus();
+    frame.focus();
     if (pen) press(copyDoc, 'L', true);
     if (laser) press(copyDoc, 'l');
     if (presenterView) takeOverPresenterView(copyDoc);

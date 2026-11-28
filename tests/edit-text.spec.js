@@ -287,14 +287,17 @@ offline(
     offlineExpect(await told(page)).toEqual([]);
     offlineExpect(await slideshowClicks(page)).toBe(1);
 
+    // Anywhere in a table, even an empty cell.
+    await page.mouse.click(700, 200);
+    offlineExpect((await told(page)).map(({ shape }) => shape)).toEqual(['table']);
+    await stopTyping(page);
+
     // Not text still waiting for its animation, nor a link's words, which open the link. Nor,
-    // as typing isn't reliable there yet, a table, or, as it hasn't been worked through for them,
-    // turned text, a table with merged cells, or an object the editor doesn't have (from the
-    // slide's layout).
+    // as typing hasn't been worked through for them, turned text, a table with merged cells, or
+    // an object the editor doesn't have (from the slide's layout).
     for (const [id, word] of [
       ['later', 'Later'],
       ['link', 'example.com'],
-      ['table', 'One'],
       ['tilted', 'Tilted'],
       ['merged', 'Merged'],
       ['layout', 'Footer'],
@@ -305,7 +308,7 @@ offline(
       await page.mouse.click(box.x, box.y);
     }
     offlineExpect(await told(page)).toEqual([]);
-    offlineExpect(await slideshowClicks(page)).toBe(7);
+    offlineExpect(await slideshowClicks(page)).toBe(6);
 
     // Not when it's turned off, in a deck that can only be viewed, or without the editor's text
     // input to type into.
@@ -322,7 +325,7 @@ offline(
         window.canEdit = true;
       });
     }
-    offlineExpect(await slideshowClicks(page)).toBe(10);
+    offlineExpect(await slideshowClicks(page)).toBe(9);
   },
 );
 

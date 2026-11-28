@@ -132,11 +132,6 @@
     // object the editor has (not one from the slide's layout), and in a table, cells in a full grid
     // (merged cells would throw off which cell is which). Anything else stays the slideshow's: a
     // case not thought of costs a click, never typing in the wrong place.
-    //
-    // Tables are off for now: going from cell to cell, now and then a double-click left the cursor
-    // where it was clicked instead of choosing the word, and once a letter typed after a click into
-    // another cell was lost, for a reason not found yet. Everything else for tables is in place.
-    const TABLES = false;
     function upright(element) {
       const matrix = element.getScreenCTM();
       return (
@@ -152,7 +147,6 @@
       const texts = ownTexts(object);
       if (!shape || !texts.every((text) => upright(text.firstElementChild ?? text))) return false;
       if (!isTable(object)) return true;
-      if (!TABLES) return false;
       // A full grid has a cell for each column and row its cells' edges make.
       const cells = [...shape.querySelectorAll(CELL)];
       const edges = (axis) =>
