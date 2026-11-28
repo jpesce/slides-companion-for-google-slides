@@ -134,6 +134,11 @@
   "warning5": { "message": "結束前 5 分鐘" },
   "warning5Hint": { "message": "適合長時間的演講和工作坊" },
 
+  "editTextName": { "message": "快速編輯" },
+  "editTextSummary": { "message": "簡報時修改文字" },
+  "editTextAbout": { "message": "在全螢幕投影播放中，按一下投影片上的文字，就能像在編輯器中一樣輸入。您輸入的內容會即時顯示給所有人，並儲存在簡報中。按下 Esc 鍵或按一下投影片上的其他地方，即可繼續播放。" },
+  "editTextOnClick": { "message": "在全螢幕投影播放中按一下文字時，可在其中輸入" },
+  "editTextOnClickHint": { "message": "簡報器仍會前往下一張投影片，按下 Esc 鍵即可停止編輯" },
   "liveEditsName": { "message": "即時編輯" },
   "liveEditsSummary": { "message": "簡報時即時顯示" },
   "liveEditsAbout": { "message": "簡報期間，無論是您在其他分頁中編輯，還是其他人編輯這份簡報，投影播放都會在幾秒內顯示變更。其他投影片則會悄悄更新，不會有人察覺。" },

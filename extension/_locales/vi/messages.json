@@ -131,6 +131,11 @@
   "warning5": { "message": "5 phút trước khi kết thúc" },
   "warning5Hint": { "message": "cho bài nói dài và hội thảo" },
 
+  "editTextName": { "message": "Chỉnh sửa nhanh" },
+  "editTextSummary": { "message": "Sửa văn bản trong lúc trình bày" },
+  "editTextAbout": { "message": "Trong bản trình chiếu toàn màn hình, hãy nhấp vào văn bản trên trang trình bày rồi nhập, giống như trong trình chỉnh sửa. Mọi người thấy ngay khi bạn nhập, và văn bản được lưu vào bản trình bày. Nhấn Esc hoặc nhấp vào chỗ khác trên trang, bản trình chiếu sẽ tiếp tục." },
+  "editTextOnClick": { "message": "Nhập vào văn bản khi bạn nhấp vào văn bản đó trong bản trình chiếu toàn màn hình" },
+  "editTextOnClickHint": { "message": "bút trình chiếu vẫn chuyển sang trang tiếp theo, hoặc nhấn Esc để dừng chỉnh sửa" },
   "liveEditsName": { "message": "Chỉnh sửa trực tiếp" },
   "liveEditsSummary": { "message": "Hiện ngay trong lúc bạn trình bày" },
   "liveEditsAbout": { "message": "Khi bản trình bày được chỉnh sửa trong lúc bạn đang trình bày, dù là bạn sửa ở thẻ khác hay người khác sửa, bản trình chiếu sẽ hiển thị thay đổi trong vòng vài giây. Các trang trình bày khác được cập nhật mà không ai nhận ra." },

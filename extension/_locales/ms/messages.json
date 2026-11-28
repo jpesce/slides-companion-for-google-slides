@@ -131,6 +131,11 @@
   "warning5": { "message": "5 minit sebelum tamat" },
   "warning5Hint": { "message": "untuk pembentangan panjang dan bengkel" },
 
+  "editTextName": { "message": "Edit pantas" },
+  "editTextSummary": { "message": "Ubah teks semasa anda membentang" },
+  "editTextAbout": { "message": "Semasa tayangan slaid skrin penuh, klik teks pada slaid dan taip, seperti dalam editor. Semua orang melihatnya semasa anda menaip, dan teks disimpan dalam pembentangan. Tekan Esc, atau klik di tempat lain pada slaid, dan tayangan slaid diteruskan." },
+  "editTextOnClick": { "message": "Taip dalam teks apabila anda mengkliknya dalam tayangan slaid skrin penuh" },
+  "editTextOnClickHint": { "message": "alat kawalan jauh masih membawa anda ke slaid seterusnya, atau tekan Esc untuk berhenti mengedit" },
   "liveEditsName": { "message": "Pengeditan langsung" },
   "liveEditsSummary": { "message": "Dipaparkan semasa anda membentang" },
   "liveEditsAbout": { "message": "Apabila pembentangan diedit semasa anda membentangkannya, sama ada oleh anda dalam tab lain atau oleh orang lain, tayangan slaid akan memaparkannya dalam beberapa saat. Slaid lain dikemas kini tanpa disedari sesiapa." },

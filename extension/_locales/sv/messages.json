@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minuter före slutet" },
   "warning5Hint": { "message": "för långa föredrag och workshoppar" },
 
+  "editTextName": { "message": "Snabbredigering" },
+  "editTextSummary": { "message": "Ändra text medan du presenterar" },
+  "editTextAbout": { "message": "Klicka på text på bilden under ett bildspel i helskärm och skriv, som i redigeraren. Alla ser det medan du skriver, och det sparas i presentationen. Tryck på Esc, eller klicka någon annanstans på bilden, så fortsätter bildspelet." },
+  "editTextOnClick": { "message": "Skriv i text när du klickar på den i ett bildspel i helskärm" },
+  "editTextOnClickHint": { "message": "en fjärrkontroll går fortfarande vidare i bildspelet, eller tryck på Esc för att sluta redigera" },
   "liveEditsName": { "message": "Liveändringar" },
   "liveEditsSummary": { "message": "Visas medan du presenterar" },
   "liveEditsAbout": { "message": "När presentationen redigeras medan du presenterar den, av dig i en annan flik eller av någon annan, visar bildspelet ändringen inom några sekunder. Övriga bilder uppdateras utan att någon märker det." },

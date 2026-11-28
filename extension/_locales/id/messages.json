@@ -131,6 +131,11 @@
   "warning5": { "message": "5 menit sebelum selesai" },
   "warning5Hint": { "message": "untuk presentasi panjang dan workshop" },
 
+  "editTextName": { "message": "Edit cepat" },
+  "editTextSummary": { "message": "Ubah teks saat presentasi" },
+  "editTextAbout": { "message": "Selama slideshow layar penuh, klik teks di slide lalu ketik, seperti di editor. Semua orang melihatnya saat Anda mengetik, dan teks tersimpan di presentasi. Tekan Esc, atau klik di tempat lain pada slide, dan slideshow akan berlanjut." },
+  "editTextOnClick": { "message": "Ketik di teks saat Anda mengkliknya dalam slideshow layar penuh" },
+  "editTextOnClickHint": { "message": "clicker tetap membuka slide berikutnya, atau tekan Esc untuk berhenti mengedit" },
   "liveEditsName": { "message": "Pengeditan langsung" },
   "liveEditsSummary": { "message": "Muncul selama presentasi" },
   "liveEditsAbout": { "message": "Saat presentasi diedit ketika Anda sedang mempresentasikannya, baik oleh Anda di tab lain maupun oleh orang lain, slideshow akan menampilkannya dalam beberapa detik. Slide lain diperbarui tanpa ada yang menyadarinya." },

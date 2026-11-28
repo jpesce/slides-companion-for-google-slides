@@ -134,6 +134,11 @@
   "warning5": { "message": "종료 5분 전" },
   "warning5Hint": { "message": "긴 발표와 워크숍용" },
 
+  "editTextName": { "message": "빠른 수정" },
+  "editTextSummary": { "message": "발표 중에 텍스트 수정" },
+  "editTextAbout": { "message": "전체 화면 슬라이드쇼에서 슬라이드의 텍스트를 클릭하고 편집기에서처럼 입력하세요. 입력하는 내용이 바로 모두에게 보이고 프레젠테이션에 저장됩니다. Esc 키를 누르거나 슬라이드의 다른 곳을 클릭하면 슬라이드쇼가 계속됩니다." },
+  "editTextOnClick": { "message": "전체 화면 슬라이드쇼에서 텍스트를 클릭하면 입력하기" },
+  "editTextOnClickHint": { "message": "리모컨으로는 계속 다음 슬라이드로 넘어가며, 수정을 마치려면 Esc 키를 누르세요" },
   "liveEditsName": { "message": "실시간 수정" },
   "liveEditsSummary": { "message": "발표 중에도 반영" },
   "liveEditsAbout": { "message": "발표하는 동안 내가 다른 탭에서 수정하거나 다른 사람이 프레젠테이션을 수정하면, 몇 초 안에 슬라이드쇼에 반영됩니다. 다른 슬라이드는 아무도 모르게 업데이트됩니다." },

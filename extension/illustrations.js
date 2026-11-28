@@ -361,6 +361,38 @@ globalThis.slidesCompanion.illustrations = {
     </g>
   </g>
 </svg>`,
+  'edit-text': `<svg data-still="3.3" xmlns="http://www.w3.org/2000/svg" viewBox="0 2 495 176" width="495" height="176" class="slides-companion-dialog-illustration" aria-hidden="true">
+  <defs><clipPath id="slides-companion-illustration-edit-text-frame"><rect y="2" width="495" height="176" rx="28"/></clipPath></defs>
+  <g clip-path="url(#slides-companion-illustration-edit-text-frame)">
+    <rect y="2" width="495" height="176" fill="#f0f4f9"/>
+    <g transform="translate(-24.70 -7.00) scale(1.1)">
+    
+    <!-- The slide in the slideshow: a photo, a title and two lines, then the line typed. -->
+    <g transform="translate(127 23)"><image x="-24.1" y="-13.5" width="289.2" height="175.5" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24.1 -13.5 289.2 175.5' width='289.2' height='175.5'%3E%3Cfilter id='s' filterUnits='userSpaceOnUse' x='-24.1' y='-13.5' width='289.2' height='175.5'%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='1'/%3E%3CfeOffset dy='1'/%3E%3CfeComponentTransfer result='s0'%3E%3CfeFuncA type='linear' slope='0.08'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='5'/%3E%3CfeOffset dy='3'/%3E%3CfeComponentTransfer result='s1'%3E%3CfeFuncA type='linear' slope='0.07'/%3E%3C/feComponentTransfer%3E%3CfeMerge%3E%3CfeMergeNode in='s0'/%3E%3CfeMergeNode in='s1'/%3E%3C/feMerge%3E%3C/filter%3E%3Cg filter='url(%23s)'%3E%3Crect width='241' height='135' rx='12'/%3E%3C/g%3E%3C/svg%3E"/><rect width="241" height="135" rx="12" fill="#fff"/><g transform="translate(15 15)"><clipPath id="slides-companion-illustration-edit-text-a"><rect width="96" height="104" rx="8"/></clipPath>
+    <g clip-path="url(#slides-companion-illustration-edit-text-a)"><rect width="96" height="104" fill="#d3e3fd"/><circle cx="68" cy="26" r="9" fill="#a8c7fa"/>
+    <path d="M-8 112L32 62Q36 57 40 62L61 87L72 74Q76 69 80 74L104 104V112Z" fill="#a8c7fa"/></g></g><rect x="129" y="23" width="90" height="10" rx="5" fill="#c4c7c5"/><rect x="129" y="53" width="84" height="6" rx="3" fill="#e3e3e3"/><rect x="129" y="65" width="72" height="6" rx="3" fill="#e3e3e3"/><rect x="129" y="77" height="6" rx="3" fill="#7cacf8" width="0">
+        <animate attributeName="width" values="0;14;28;42;56;70;0" keyTimes="0.0000;0.3833;0.4167;0.4500;0.4833;0.5167;0.9500" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0.0000;0.9000;0.9500;1.0000" calcMode="spline" keySplines="0 0 1 1;0.3 0 1 1;0 0 1 1" dur="6s" repeatCount="indefinite"/>
+      </rect><rect width="3" height="16" fill="#0b57d0" visibility="hidden">
+        <animate attributeName="x" values="202;202;130;144;158;172;186;200" keyTimes="0.0000;0.2417;0.3333;0.3833;0.4167;0.4500;0.4833;0.5167" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="60;60;72" keyTimes="0.0000;0.2417;0.3333" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="visibility" values="hidden;visible;hidden;visible;hidden" keyTimes="0.0000;0.2500;0.6000;0.6833;0.7667" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+      </rect></g>
+    <g>
+      <animateMotion path="M330 124Q334.45 107.35 329 91Q324.55 107.65 330 124" keyPoints="0.0000;0.0000;0.5000;0.5000;1.0000;1.0000" keyTimes="0.0000;0.0833;0.2000;0.3167;0.4333;1.0000" calcMode="spline" keySplines="0 0 1 1;0.33 0 0.67 1;0 0 1 1;0.33 0 0.67 1;0 0 1 1" dur="6s" repeatCount="indefinite"/>
+      <g><animateTransform attributeName="transform" type="scale" values="1;1;0.85;1;1" keyTimes="0.0000;0.2417;0.2550;0.2750;1.0000" calcMode="spline" keySplines="0 0 1 1;0.33 0 0.67 1;0.33 0 0.67 1;0 0 1 1" dur="6s" repeatCount="indefinite"/>
+        <g transform="scale(1.1364)" fill="#fff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M0 0V17L4.6 12.7L7.8 19.6L10.6 18.4L7.5 11.6H13.5Z" visibility="hidden"><animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0.0000;0.1750;0.3333" calcMode="discrete" dur="6s" repeatCount="indefinite"/></path>
+          <g visibility="hidden"><animate attributeName="visibility" values="hidden;visible;hidden" keyTimes="0.0000;0.1750;0.3333" calcMode="discrete" dur="6s" repeatCount="indefinite"/><g fill="none">
+          <path d="M-3.5 -9Q0 -9 0 -6.5V6.5Q0 9 -3.5 9M3.5 -9Q0 -9 0 -6.5M3.5 9Q0 9 0 6.5" stroke="#fff" stroke-width="3.2"/>
+          <path d="M-3.5 -9Q0 -9 0 -6.5V6.5Q0 9 -3.5 9M3.5 -9Q0 -9 0 -6.5M3.5 9Q0 9 0 6.5"/></g></g>
+        </g>
+      </g>
+      
+    </g>
+    </g>
+  </g>
+</svg>`,
   'companion': `<svg data-still="2.3" xmlns="http://www.w3.org/2000/svg" viewBox="0 2 495 176" width="495" height="176" class="slides-companion-dialog-illustration" aria-hidden="true">
   <defs><clipPath id="slides-companion-illustration-companion-frame"><rect y="2" width="495" height="176" rx="28"/></clipPath></defs>
   <g clip-path="url(#slides-companion-illustration-companion-frame)">

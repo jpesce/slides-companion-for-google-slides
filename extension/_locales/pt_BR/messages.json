@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minutos antes do fim" },
   "warning5Hint": { "message": "para palestras longas e workshops" },
 
+  "editTextName": { "message": "Edição rápida" },
+  "editTextSummary": { "message": "Mude o texto enquanto apresenta" },
+  "editTextAbout": { "message": "Durante uma apresentação de slides em tela cheia, clique em um texto do slide e digite, como no editor. Todos veem enquanto você digita, e o texto fica salvo na apresentação. Pressione Esc, ou clique em outro lugar do slide, e a apresentação continua." },
+  "editTextOnClick": { "message": "Digitar em um texto ao clicar nele durante uma apresentação de slides em tela cheia" },
+  "editTextOnClickHint": { "message": "o passador de slides continua indo para o próximo slide, ou pressione Esc para parar de editar" },
   "liveEditsName": { "message": "Edições ao vivo" },
   "liveEditsSummary": { "message": "Aparecem enquanto apresenta" },
   "liveEditsAbout": { "message": "Quando a apresentação é editada enquanto você apresenta, por você em outra guia ou por outra pessoa, a apresentação de slides mostra a mudança em poucos segundos. Os outros slides se atualizam sem ninguém perceber." },

@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minutter før slut" },
   "warning5Hint": { "message": "til lange oplæg og workshops" },
 
+  "editTextName": { "message": "Hurtig redigering" },
+  "editTextSummary": { "message": "Ret tekst, mens du præsenterer" },
+  "editTextAbout": { "message": "Klik på tekst på diaset under et diasshow i fuld skærm, og skriv, som du ville gøre i editoren. Alle ser det, mens du skriver, og det gemmes i præsentationen. Tryk på Esc, eller klik et andet sted på diaset, så fortsætter diasshowet." },
+  "editTextOnClick": { "message": "Skriv i tekst, når du klikker på den i et diasshow i fuld skærm" },
+  "editTextOnClickHint": { "message": "en fjernbetjening går stadig til næste dias, eller tryk på Esc for at stoppe redigeringen" },
   "liveEditsName": { "message": "Liveændringer" },
   "liveEditsSummary": { "message": "Vises, mens du præsenterer" },
   "liveEditsAbout": { "message": "Når præsentationen redigeres, mens du præsenterer den, af dig i en anden fane eller af en anden, viser diasshowet ændringen inden for få sekunder. Andre dias opdateres, uden at nogen bemærker det." },

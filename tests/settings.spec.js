@@ -18,6 +18,7 @@ const FEATURES = [
   ['Pen', 'Keep what you draw'],
   ['Presenter view', 'Your notes over the slideshow'],
   ['Timer', 'Count down to finish on time'],
+  ['Quick edit', 'Change text while you present'],
   ['Live edits', 'Shown while you present'],
   ['Companion', 'Your shortcut to Settings'],
 ];
@@ -78,6 +79,10 @@ test('the companion shows a tooltip and opens Settings', async ({ context }) => 
   await expect(dialog(page).getByRole('radio', { name: /All of presenter view/ })).toBeChecked();
   await feature(page, 'Timer').click();
   await expect(dialog(page).getByRole('radio', { name: /2 minutes before the end/ })).toBeChecked();
+  await feature(page, 'Quick edit').click();
+  await expect(
+    dialog(page).getByRole('checkbox', { name: /Type into text when you click it/ }),
+  ).toBeChecked();
   await feature(page, 'Live edits').click();
   await expect(dialog(page).getByRole('radio', { name: /Right away/ })).toBeChecked();
   await feature(page, 'Companion').click();

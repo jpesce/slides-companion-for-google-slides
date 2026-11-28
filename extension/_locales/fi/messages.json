@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minuuttia ennen loppua" },
   "warning5Hint": { "message": "pitkiin esityksiin ja työpajoihin" },
 
+  "editTextName": { "message": "Pikamuokkaus" },
+  "editTextSummary": { "message": "Muuta tekstiä esittäessäsi" },
+  "editTextAbout": { "message": "Klikkaa koko näytön diasarjassa dian tekstiä ja kirjoita kuten editorissa. Kaikki näkevät tekstin sitä mukaa kuin kirjoitat, ja se tallentuu esitykseen. Paina Esc tai klikkaa muualle diaan, niin diasarja jatkuu." },
+  "editTextOnClick": { "message": "Kirjoita tekstiin, kun klikkaat sitä koko näytön diasarjassa" },
+  "editTextOnClickHint": { "message": "esitysohjain vie yhä seuraavaan diaan, tai lopeta muokkaus painamalla Esc" },
   "liveEditsName": { "message": "Live-muokkaukset" },
   "liveEditsSummary": { "message": "Näkyvät esittäessäsi" },
   "liveEditsAbout": { "message": "Kun sinä toisella välilehdellä tai joku muu muokkaa esitystä esittäessäsi, diasarja näyttää muutoksen muutamassa sekunnissa. Muut diat päivittyvät kenenkään huomaamatta." },

@@ -134,6 +134,11 @@
   "warning5": { "message": "5 Minuten vor dem Ende" },
   "warning5Hint": { "message": "für lange Vorträge und Workshops" },
 
+  "editTextName": { "message": "Schnellbearbeitung" },
+  "editTextSummary": { "message": "Text beim Präsentieren ändern" },
+  "editTextAbout": { "message": "Klicken Sie in einer Diashow im Vollbild auf Text auf der Folie und tippen Sie wie im Editor. Alle sehen es, während Sie tippen, und es wird in der Präsentation gespeichert. Drücken Sie Esc oder klicken Sie an eine andere Stelle der Folie, und die Diashow geht weiter." },
+  "editTextOnClick": { "message": "In Text tippen, wenn Sie ihn in einer Diashow im Vollbild anklicken" },
+  "editTextOnClickHint": { "message": "ein Presenter zeigt weiterhin die nächste Folie, oder drücken Sie Esc, um die Bearbeitung zu beenden" },
   "liveEditsName": { "message": "Live-Änderungen" },
   "liveEditsSummary": { "message": "Beim Präsentieren sichtbar" },
   "liveEditsAbout": { "message": "Wird die Präsentation bearbeitet, während Sie sie vorführen – von Ihnen in einem anderen Tab oder von jemand anderem –, zeigt die Diashow die Änderung innerhalb weniger Sekunden. Andere Folien werden unbemerkt aktualisiert." },

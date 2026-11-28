@@ -134,6 +134,11 @@
   "warning5": { "message": "Cu 5 minute înainte de final" },
   "warning5Hint": { "message": "pentru prezentări lungi și workshopuri" },
 
+  "editTextName": { "message": "Editare rapidă" },
+  "editTextSummary": { "message": "Modifică textul în timp ce prezinți" },
+  "editTextAbout": { "message": "Într-un slideshow pe ecran complet, dă clic pe un text de pe slide și scrie, ca în editor. Toți văd textul pe măsură ce scrii, iar acesta se salvează în prezentare. Apasă Esc sau dă clic în altă parte pe slide, iar slideshow-ul continuă." },
+  "editTextOnClick": { "message": "Scrie în text când dai clic pe el într-un slideshow pe ecran complet" },
+  "editTextOnClickHint": { "message": "telecomanda trece în continuare la slide-ul următor, sau apasă Esc ca să nu mai editezi" },
   "liveEditsName": { "message": "Modificări live" },
   "liveEditsSummary": { "message": "Vizibile în timp ce prezinți" },
   "liveEditsAbout": { "message": "Când prezentarea e modificată în timp ce o prezinți, de tine în altă filă sau de altcineva, slideshow-ul arată modificarea în câteva secunde. Celelalte slide-uri se actualizează fără să observe nimeni." },

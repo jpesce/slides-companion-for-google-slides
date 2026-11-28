@@ -29,6 +29,9 @@ if (!globalThis.slidesCompanion?.settings) {
     countdownWarning: '2',
     // In presenter view, a bar under the countdown fills up as the time goes.
     countdownBar: true,
+    // During a slideshow, clicking text the presenter can edit puts the cursor there to type (see
+    // edit-text.js); off, the click changes slide.
+    editTextOnClick: true,
     // An edit made during a slideshow from the editor shows in it: 'now' as soon as it's calm,
     // 'later' once the slide on screen isn't the one edited, 'off' not until the next slideshow.
     liveEdits: 'now',

@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minut před koncem" },
   "warning5Hint": { "message": "pro dlouhé přednášky a workshopy" },
 
+  "editTextName": { "message": "Rychlé úpravy" },
+  "editTextSummary": { "message": "Upravujte text během prezentace" },
+  "editTextAbout": { "message": "Během prezentace na celé obrazovce klikněte na text na snímku a pište, jako v editoru. Všichni vidí, co píšete, hned při psaní, a vše se uloží do prezentace. Stiskněte Esc nebo klikněte jinam na snímek a prezentace pokračuje." },
+  "editTextOnClick": { "message": "Psát do textu, když na něj kliknete v prezentaci na celé obrazovce" },
+  "editTextOnClickHint": { "message": "ovladač stále přechází na další snímek, nebo úpravy ukončete klávesou Esc" },
   "liveEditsName": { "message": "Živé úpravy" },
   "liveEditsSummary": { "message": "Viditelné během prezentace" },
   "liveEditsAbout": { "message": "Když někdo upraví prezentaci, zatímco ji prezentujete, ať už vy na jiné kartě, nebo někdo jiný, změna se do několika sekund objeví i v promítání. Ostatní snímky se aktualizují, aniž by si toho kdokoli všiml." },

@@ -134,6 +134,11 @@
   "warning5": { "message": "结束前 5 分钟" },
   "warning5Hint": { "message": "适合长时间的演讲和研讨会" },
 
+  "editTextName": { "message": "快速编辑" },
+  "editTextSummary": { "message": "演示时修改文字" },
+  "editTextAbout": { "message": "在全屏幻灯片演示中，点击幻灯片上的文字，即可像在编辑器中一样输入。您输入的内容会即时显示给所有人，并保存到演示文稿中。按 Esc 键或点击幻灯片上的其他位置，即可继续演示。" },
+  "editTextOnClick": { "message": "在全屏幻灯片演示中点击文字时，可在其中输入" },
+  "editTextOnClickHint": { "message": "翻页笔仍会转到下一张幻灯片，按 Esc 键即可停止编辑" },
   "liveEditsName": { "message": "实时编辑" },
   "liveEditsSummary": { "message": "演示时即时显示" },
   "liveEditsAbout": { "message": "演示期间，无论是您在其他标签页中修改，还是其他人修改了演示文稿，幻灯片演示都会在几秒钟内显示更改。其他幻灯片会悄悄更新，不会有人察觉。" },

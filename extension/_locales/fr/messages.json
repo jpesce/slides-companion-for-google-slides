@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minutes avant la fin" },
   "warning5Hint": { "message": "pour les longs exposés et les ateliers" },
 
+  "editTextName": { "message": "Modification rapide" },
+  "editTextSummary": { "message": "Modifiez le texte pendant la présentation" },
+  "editTextAbout": { "message": "Pendant un diaporama en plein écran, cliquez sur un texte de la diapositive et tapez, comme dans l’éditeur. Tout le monde le voit au fil de la saisie, et c’est enregistré dans la présentation. Appuyez sur Échap, ou cliquez ailleurs sur la diapositive, et le diaporama reprend." },
+  "editTextOnClick": { "message": "Saisir du texte quand vous cliquez dessus dans un diaporama en plein écran" },
+  "editTextOnClickHint": { "message": "une télécommande passe toujours à la diapositive suivante, ou appuyez sur Échap pour arrêter la modification" },
   "liveEditsName": { "message": "Modifications en direct" },
   "liveEditsSummary": { "message": "Visibles pendant que vous présentez" },
   "liveEditsAbout": { "message": "Si la présentation est modifiée pendant que vous la présentez, par vous dans un autre onglet ou par quelqu’un d’autre, le diaporama affiche la modification en quelques secondes. Les autres diapositives se mettent à jour sans que personne ne s’en aperçoive." },

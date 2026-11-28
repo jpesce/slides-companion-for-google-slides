@@ -131,6 +131,11 @@
   "warning5": { "message": "5 minuto bago matapos" },
   "warning5Hint": { "message": "para sa mahahabang presentation at workshop" },
 
+  "editTextName": { "message": "Mabilisang pag-edit" },
+  "editTextSummary": { "message": "Baguhin ang text habang nagpe-present" },
+  "editTextAbout": { "message": "Habang nasa full screen na slideshow, i-click ang text sa slide at mag-type, gaya ng sa editor. Makikita ito ng lahat habang nagta-type ka, at mase-save ito sa presentation. Pindutin ang Esc, o mag-click sa ibang bahagi ng slide, at magpapatuloy ang slideshow." },
+  "editTextOnClick": { "message": "Mag-type sa text kapag na-click mo ito sa full screen na slideshow" },
+  "editTextOnClickHint": { "message": "pupunta pa rin sa susunod na slide ang clicker, o pindutin ang Esc para huminto sa pag-edit" },
   "liveEditsName": { "message": "Live na pag-edit" },
   "liveEditsSummary": { "message": "Makikita habang nagpe-present ka" },
   "liveEditsAbout": { "message": "Kapag na-edit ang presentation habang pine-present mo ito, ikaw man sa ibang tab o ibang tao, ipapakita ito ng slideshow sa loob ng ilang segundo. Nag-a-update ang iba pang slide nang walang nakakapansin." },

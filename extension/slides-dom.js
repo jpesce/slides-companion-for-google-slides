@@ -42,6 +42,11 @@
     // The editor's Slideshow button, which starts the slideshow from the selected slide, as
     // presenter view does.
     startSlideshowButton: '#punch-start-presentation-left',
+    // Whether the presenter can edit the deck in the editor `doc`: Slides only builds the Text box
+    // button and the Arrange menu for an editor (one who can only view sees "View only" instead),
+    // and keeps them in the page while the menus or toolbar are hidden.
+    canEdit: (doc = document) =>
+      Boolean(doc.querySelector('#textboxButton, #sketchy-arrange-menu')),
     // Sent on the slideshow's document when its slide changes.
     SLIDE_CHANGED: 'slides-companion-slide-changed',
   };

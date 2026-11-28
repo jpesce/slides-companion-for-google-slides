@@ -308,7 +308,9 @@
   }
 
   // Animations show a slide's objects step by step; the copy is at the same step when the same
-  // objects are hidden. Objects edited away, or added, don't count.
+  // objects are hidden. Objects edited away, or added, don't count. A text box's paragraphs, which
+  // an animation "by paragraph" shows one by one, are matched by their text (see matchParagraphs):
+  // their numbers change when one is typed in or taken out.
   function hiddenObjects(doc) {
     const page = doc.querySelector('.punch-viewer-svgpage-svgcontainer > svg');
     const view = doc.defaultView;
@@ -331,7 +333,63 @@
   function sameStep(doc, copyDoc) {
     const shown = hiddenObjects(doc);
     const copied = hiddenObjects(copyDoc);
-    return [...shown].every(([id, hidden]) => !copied.has(id) || copied.get(id) === hidden);
+    const objects = [...shown].every(
+      ([id, hidden]) => PARAGRAPH.test(id) || !copied.has(id) || copied.get(id) === hidden,
+    );
+    if (!objects) return false;
+    const theirs = paragraphsByBox(doc);
+    for (const [box, ours] of paragraphsByBox(copyDoc)) {
+      if (!theirs.has(box)) continue;
+      const matches = matchParagraphs(theirs.get(box), ours, (paragraph) =>
+        shown.get(paragraph.id),
+      );
+      if (ours.some((paragraph, i) => matches[i] && copied.get(paragraph.id) !== matches[i].hidden))
+        return false;
+    }
+    return true;
+  }
+  const PARAGRAPH = /-paragraph-\d+$/;
+  function paragraphsByBox(doc) {
+    const boxes = new Map();
+    const page = doc.querySelector('.punch-viewer-svgpage-svgcontainer > svg');
+    for (const paragraph of page?.querySelectorAll('g[id]') ?? []) {
+      if (!PARAGRAPH.test(paragraph.id)) continue;
+      const box = paragraph.id.replace(PARAGRAPH, '');
+      boxes.set(box, [...(boxes.get(box) ?? []), paragraph]);
+    }
+    return boxes;
+  }
+
+  // For each paragraph of a text box in the copy (`ours`), the one on screen (`theirs`) it shows or
+  // hides like, and whether that one's hidden. Paragraphs with the same text at the start and at
+  // the end are the same ones; those between them were typed or changed. Typing doesn't change what
+  // the animation has shown, and the presenter types where they can see: a changed paragraph shows
+  // if one it replaced did, and a new one between two shows if either of them does. Matched by
+  // their numbers instead, a paragraph typed after the last one shown would wait for the next
+  // click. With as many paragraphs as before, though, none was added or taken out, so those between
+  // are matched by their numbers: a co-editor changing two paragraphs apart doesn't show the one
+  // between them early.
+  function matchParagraphs(theirs, ours, hiddenOf) {
+    const same = (a, b) => a.textContent === b.textContent;
+    const most = Math.min(theirs.length, ours.length);
+    let start = 0;
+    while (start < most && same(theirs[start], ours[start])) start++;
+    let end = 0;
+    while (end < most - start && same(theirs.at(-1 - end), ours.at(-1 - end))) end++;
+    const changed = theirs.slice(start, theirs.length - end);
+    const around = [theirs[start - 1], theirs[theirs.length - end]].filter(Boolean);
+    const instead = changed.length ? changed : around;
+    const like = instead.find((paragraph) => !hiddenOf(paragraph)) ?? instead[0] ?? null;
+    const counted = theirs.length === ours.length;
+    return ours.map((_, i) => {
+      const paragraph =
+        i < start || counted
+          ? theirs[i]
+          : i >= ours.length - end
+            ? theirs[i - ours.length + theirs.length]
+            : like;
+      return paragraph && { paragraph, hidden: Boolean(hiddenOf(paragraph)) };
+    });
   }
 
   // Auto-play, as Slides' ⋮ menu shows it: Play, Pause, the intervals, Loop. The menu is drawn once
@@ -400,7 +458,10 @@
     frame.dataset.slidesCompanionPlayer = 'shown';
     shown.dataset.slidesCompanionPlayer = 'replaced';
     frame.style.pointerEvents = '';
-    frame.focus();
+    // Not while the presenter types on the slide (edit-text.js marks the box on <html>): the keys
+    // stay in the text, as an input method would end what it's composing on losing them. Typing
+    // done, they go to the player on screen.
+    if (!('slidesCompanionEditing' in document.documentElement.dataset)) frame.focus();
     if (pen) press(copyDoc, 'L', true);
     if (laser) press(copyDoc, 'l');
     if (presenterView) takeOverPresenterView(copyDoc);
@@ -642,4 +703,5 @@
   // The player on screen, for the rest of the extension.
   globalThis.slidesCompanion ??= {};
   globalThis.slidesCompanion.slideshowFrame = shownPlayer;
+  globalThis.slidesCompanion.matchParagraphs = matchParagraphs;
 }

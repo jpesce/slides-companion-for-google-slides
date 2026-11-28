@@ -134,6 +134,11 @@
   "warning5": { "message": "終了の 5 分前" },
   "warning5Hint": { "message": "長い発表やワークショップ向け" },
 
+  "editTextName": { "message": "クイック編集" },
+  "editTextSummary": { "message": "発表中にテキストを変更" },
+  "editTextAbout": { "message": "全画面のスライドショーで、スライド上のテキストをクリックすると、エディタと同じように入力できます。入力した内容はその場で全員に表示され、プレゼンテーションに保存されます。Esc キーを押すか、スライドのほかの場所をクリックすると、スライドショーに戻ります。" },
+  "editTextOnClick": { "message": "全画面のスライドショーでテキストをクリックしたときに入力できるようにする" },
+  "editTextOnClickHint": { "message": "リモコンではそのまま次のスライドに進めます。編集をやめるには Esc キーを押します" },
   "liveEditsName": { "message": "ライブ編集" },
   "liveEditsSummary": { "message": "発表中にも反映" },
   "liveEditsAbout": { "message": "発表中に、自分が別のタブで、またはほかのユーザーがプレゼンテーションを編集すると、数秒でスライドショーに反映されます。ほかのスライドは誰にも気づかれずに更新されます。" },

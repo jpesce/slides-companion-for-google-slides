@@ -487,6 +487,26 @@
     "description": "The note after it, shown in brackets."
   },
 
+  "editTextName": {
+    "message": "Quick edit",
+    "description": "A feature's name in the list down the side of Settings: typing into the slide's text during a slideshow."
+  },
+  "editTextSummary": {
+    "message": "Change text while you present",
+    "description": "The line under its name."
+  },
+  "editTextAbout": {
+    "message": "During a full screen slideshow, click text on the slide and type, as you would in the editor. Everyone sees it as you type, and it’s saved in the deck. Press Esc, or click elsewhere on the slide, and the slideshow carries on.",
+    "description": "What the feature does, at the top of its page."
+  },
+  "editTextOnClick": {
+    "message": "Type into text when you click it in a full screen slideshow",
+    "description": "A checkbox."
+  },
+  "editTextOnClickHint": {
+    "message": "a clicker still goes to the next slide, or press Esc to stop editing",
+    "description": "The note after it, shown in brackets."
+  },
   "liveEditsName": {
     "message": "Live edits",
     "description": "A feature's name in the list down the side of Settings: edits to the deck show in a slideshow already running."

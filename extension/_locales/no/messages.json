@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minutter før slutt" },
   "warning5Hint": { "message": "for lange foredrag og workshoper" },
 
+  "editTextName": { "message": "Hurtigredigering" },
+  "editTextSummary": { "message": "Endre tekst mens du presenterer" },
+  "editTextAbout": { "message": "Klikk på tekst på lysbildet under en lysbildefremvisning i fullskjerm, og skriv, slik du gjør i redigeringsprogrammet. Alle ser det mens du skriver, og det lagres i presentasjonen. Trykk på Esc, eller klikk et annet sted på lysbildet, så fortsetter fremvisningen." },
+  "editTextOnClick": { "message": "Skriv i tekst når du klikker på den i en lysbildefremvisning i fullskjerm" },
+  "editTextOnClickHint": { "message": "en fjernkontroll går fortsatt til neste lysbilde, eller trykk på Esc for å slutte å redigere" },
   "liveEditsName": { "message": "Endringer i sanntid" },
   "liveEditsSummary": { "message": "Vises mens du presenterer" },
   "liveEditsAbout": { "message": "Når presentasjonen redigeres mens du presenterer den, av deg i en annen fane eller av noen andre, viser lysbildefremvisningen endringen i løpet av noen sekunder. Andre lysbilder oppdateres uten at noen merker det." },

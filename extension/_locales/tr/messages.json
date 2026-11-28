@@ -137,6 +137,11 @@
   "warning5": { "message": "Sona 5 dakika kala" },
   "warning5Hint": { "message": "uzun konuşmalar ve atölyeler için" },
 
+  "editTextName": { "message": "Hızlı düzenleme" },
+  "editTextSummary": { "message": "Sunarken metni değiştirin" },
+  "editTextAbout": { "message": "Tam ekran slayt gösterisi sırasında slayttaki bir metne tıklayıp düzenleyicideki gibi yazın. Herkes siz yazarken görür ve metin sunuya kaydedilir. Esc tuşuna basın ya da slaytta başka bir yere tıklayın, slayt gösterisi devam eder." },
+  "editTextOnClick": { "message": "Tam ekran slayt gösterisinde tıkladığınız metne yazın" },
+  "editTextOnClickHint": { "message": "kumanda yine sonraki slayta götürür, düzenlemeyi bitirmek için Esc tuşuna basın" },
   "liveEditsName": { "message": "Canlı düzenlemeler" },
   "liveEditsSummary": { "message": "Sunarken görünür" },
   "liveEditsAbout": { "message": "Sunu, siz sunarken düzenlenirse (sizin tarafınızdan başka bir sekmede ya da başka biri tarafından) slayt gösterisi değişikliği birkaç saniye içinde gösterir. Diğer slaytlar kimse fark etmeden güncellenir." },

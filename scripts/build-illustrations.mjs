@@ -219,6 +219,12 @@ const HAND = `<g transform="translate(-6.5 0)">
 const GRAB = `<g transform="translate(-8.5 -11)">
           <path d="M3.5 8Q3.5 6 5.25 6Q7 6 7 8Q7 5.5 8.75 5.5Q10.5 5.5 10.5 8Q10.5 6 12.25 6Q14 6 14 8Q14 6.8 15 6.8Q16 6.8 16 8.3V12.5Q16 18 10.5 18H9Q5.5 18 4 15.3L2 11.8Q1.4 10.6 2.5 10Q3.5 9.5 4.2 10.7L3.5 10Z"/>
           <path d="M7 8V10.5M10.5 8V10.5M14 8V10.5" fill="none"/></g>`;
+// Over text that can be typed into, the text cursor: an I-beam, near-black on a white edge, with
+// its hot spot at its middle.
+const IBEAM_PATH = 'M-3.5 -9Q0 -9 0 -6.5V6.5Q0 9 -3.5 9M3.5 -9Q0 -9 0 -6.5M3.5 9Q0 9 0 6.5';
+const IBEAM = `<g fill="none">
+          <path d="${IBEAM_PATH}" stroke="#fff" stroke-width="3.2"/>
+          <path d="${IBEAM_PATH}"/></g>`;
 // The pointer's journey. It rests at each stop, [x, y, arrive, leave], and moves between stops on
 // an arc (in a straight line when a stop says 'line', as a drag does). The first stop is at 0s
 // and the last lasts until the loop ends. `shapes` are [HAND or GRAB, from, to], the arrow
@@ -745,6 +751,50 @@ const scenes = {};
       ${anim('opacity', [0, 0, 1, 1, 0, 0], [0, shown, shown + 0.5, reset, reset + 0.3, T], [HOLD, DISSOLVE, HOLD, STD_ACCEL, HOLD])}
       ${bar(129, 77, 80, 6, PICKED_LINE)}
     </g>`,
+    )}`,
+      view,
+    ),
+  };
+}
+
+// Typing on the slide: in the slideshow, the pointer comes onto the end of a line, where it's the
+// text cursor, and clicks; the blue cursor stands there, goes down a line (Enter) and a new line is
+// typed, then blinks until typing stops. The typed line fades as the loop starts again.
+{
+  const click = 1.45,
+    enter = 2.0,
+    typed = [2.3, 2.5, 2.7, 2.9, 3.1],
+    widths = [0, 14, 28, 42, 56, 70],
+    stop = 4.6,
+    reset = 5.4;
+  // Where the slide is in the frame, and the end of its second line, in the frame's units.
+  const [SX, SY] = [127, 23];
+  const END = [SX + 129 + 72 + 1, SY + 68];
+  const view = camera(1.1, 247, 70);
+  const caret = `<rect width="3" height="16" fill="${BLUE}" visibility="hidden">
+        ${step('x', [129 + 72 + 1, 129 + 72 + 1, ...widths.map((w) => 129 + w + 1)], [0, click, enter, ...typed])}
+        ${step('y', [60, 60, 72], [0, click, enter])}
+        ${step('visibility', ['hidden', 'visible', 'hidden', 'visible', 'hidden'], [0, click + 0.05, 3.6, 4.1, stop])}
+      </rect>`;
+  const line = `<rect x="129" y="77" height="6" rx="3" fill="${PICKED_LINE}" width="0">
+        ${step('width', [...widths, 0], [0, ...typed, reset + 0.3])}
+        ${anim('opacity', [1, 1, 0, 0], [0, reset, reset + 0.3, T], [HOLD, STD_ACCEL, HOLD])}
+      </rect>`;
+  scenes['edit-text'] = {
+    still: 3.3,
+    svg: frame(
+      'edit-text',
+      `
+    <!-- The slide in the slideshow: a photo, a title and two lines, then the line typed. -->
+    ${at(SX, SY, 1, `${slide('edit-text-a', 84, 72)}${line}${caret}`)}
+    ${cursor(
+      [
+        [...REST, 0, 0.5],
+        [...END, 1.2, 1.9],
+        [...REST, 2.6, T],
+      ],
+      [[IBEAM, 1.05, 2.0]],
+      [click],
     )}`,
       view,
     ),

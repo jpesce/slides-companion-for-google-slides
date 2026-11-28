@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minuti prima della fine" },
   "warning5Hint": { "message": "per interventi lunghi e workshop" },
 
+  "editTextName": { "message": "Modifica rapida" },
+  "editTextSummary": { "message": "Modifica il testo mentre presenti" },
+  "editTextAbout": { "message": "Durante una presentazione a schermo intero, fai clic su un testo della slide e digita, come nell’editor. Tutti lo vedono mentre scrivi, e viene salvato nella presentazione. Premi Esc, o fai clic in un altro punto della slide, e la presentazione prosegue." },
+  "editTextOnClick": { "message": "Scrivi nel testo quando ci fai clic sopra in una presentazione a schermo intero" },
+  "editTextOnClickHint": { "message": "il telecomando passa ancora alla slide successiva, oppure premi Esc per smettere di modificare" },
   "liveEditsName": { "message": "Modifiche in tempo reale" },
   "liveEditsSummary": { "message": "Visibili mentre presenti" },
   "liveEditsAbout": { "message": "Se la presentazione viene modificata mentre la stai presentando, da te in un’altra scheda o da qualcun altro, la modifica compare in pochi secondi. Le altre slide si aggiornano senza che nessuno se ne accorga." },

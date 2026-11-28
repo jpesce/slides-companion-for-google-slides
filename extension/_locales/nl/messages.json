@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minuten voor het einde" },
   "warning5Hint": { "message": "voor lange presentaties en workshops" },
 
+  "editTextName": { "message": "Snel bewerken" },
+  "editTextSummary": { "message": "Tekst aanpassen terwijl je presenteert" },
+  "editTextAbout": { "message": "Klik tijdens een diavoorstelling op volledig scherm op tekst op de dia en typ, zoals in de editor. Iedereen ziet het terwijl je typt, en het wordt opgeslagen in de presentatie. Druk op Esc of klik ergens anders op de dia, en de diavoorstelling gaat verder." },
+  "editTextOnClick": { "message": "In tekst typen als je erop klikt in een diavoorstelling op volledig scherm" },
+  "editTextOnClickHint": { "message": "een afstandsbediening gaat nog steeds naar de volgende dia, of druk op Esc om te stoppen met bewerken" },
   "liveEditsName": { "message": "Livebewerkingen" },
   "liveEditsSummary": { "message": "Zichtbaar terwijl je presenteert" },
   "liveEditsAbout": { "message": "Als de presentatie wordt bewerkt terwijl je presenteert, door jou in een ander tabblad of door iemand anders, toont de diavoorstelling dat binnen een paar seconden. Andere dia’s worden ongemerkt bijgewerkt." },

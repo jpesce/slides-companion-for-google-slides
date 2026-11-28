@@ -147,10 +147,11 @@ Make changes to a deck reach a screen that's already showing it, like an office 
 
 | Project | Kind | Users · rating | Price · license | How it works | Compared with Slides Companion |
 |---|---|---|---|---|---|
-| **Slides Companion** | Chrome extension | new | Free · GPL-3.0 | Edits by anyone reach a running slideshow, within seconds: right away, once you've moved on from the slide, or at the next slideshow | The real slideshow keeps going, with its animations and clicker |
+| **Slides Companion** | Chrome extension | new | Free · GPL-3.0 | Edits by anyone reach a running slideshow, within seconds: right away, once you've moved on from the slide, or at the next slideshow. The presenter can click text on the slide and type into it without leaving the slideshow | The real slideshow keeps going, with its animations and clicker |
 | [Live Present Slides](https://chromewebstore.google.com/detail/fgnaekpcnnenhhdnkidokjmogogjbkkm) ([code](https://github.com/randylubin/Live-Present-Slides)) | Chrome and Firefox extension | 2,000 · 2.2 (6) | Free · MIT on Firefox | Hides the editor's toolbars so the editor looks like a slideshow; edits show because it's the editor | No slideshow: no animations, transitions or clicker |
 | [Full Screen for Google Slides™](https://chromewebstore.google.com/detail/kepghmionbgdajcmmckifnfcdcgpbjah) | Chrome extension | 10,000 · 3.9 (7) | Not stated | The editor full screen, for showing an editable deck on calls | Similar to the above, per its listing |
 | [GSlide Presenter](https://chromewebstore.google.com/detail/dcjobceelhgfipdaoceboakbdpmomloa) | Chrome extension | 129 · no ratings | Not stated | Switches a tab between the editor and the slideshow | Edits show once you switch back to the slideshow |
+| Fullscreen Interactive | Chrome extension | gone from the Chrome Web Store | Not stated | The editor made to look like a slideshow, editable; [teachers recommended it](https://whatihavelearnedteaching.com/10-google-slide-extensions-for-remote-learning/) until it went with Manifest V3 | No slideshow: no animations, transitions or clicker |
 | [AutoSlides](https://github.com/pfelipm/autoslides) | Apps Script web app | 19★ on GitHub | Free · GPL-3.0 | Plays a published deck and reloads it on a schedule | Waits for "Publish to the web" to update |
 | [IRT-Signage](https://github.com/TylerToomey/IRT-Signage-Chrome-Extension) | Extension (unpacked) | 1★ on GitHub | Free · not stated | Reloads a published deck on each loop | Manifest V2; one deck written into the code |
 

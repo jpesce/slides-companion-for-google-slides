@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minutos antes del final" },
   "warning5Hint": { "message": "para charlas largas y talleres" },
 
+  "editTextName": { "message": "Edición rápida" },
+  "editTextSummary": { "message": "Cambia el texto mientras presentas" },
+  "editTextAbout": { "message": "Durante una presentación en pantalla completa, haz clic en un texto de la diapositiva y escribe, como en el editor. Todos lo ven mientras escribes y se guarda en la presentación. Presiona Esc o haz clic en otro lugar de la diapositiva y la presentación continúa." },
+  "editTextOnClick": { "message": "Escribir en un texto al hacer clic en él durante una presentación en pantalla completa" },
+  "editTextOnClickHint": { "message": "el control remoto sigue pasando a la siguiente diapositiva, o presiona Esc para dejar de editar" },
   "liveEditsName": { "message": "Ediciones en vivo" },
   "liveEditsSummary": { "message": "Visibles mientras presentas" },
   "liveEditsAbout": { "message": "Si alguien edita la presentación mientras la presentas, ya seas tú en otra pestaña u otra persona, la presentación de diapositivas lo muestra en pocos segundos. Las demás diapositivas se actualizan sin que nadie lo note." },

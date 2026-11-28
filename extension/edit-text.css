@@ -1,0 +1,6 @@
+/* Over text that can be typed into during the slideshow, the text cursor, as over text in the
+   editor (edit-text.js). Slides keeps pointer events off its text, so it's set on the slide; not
+   once the slideshow hides the pointer when the mouse rests (an inline `cursor: none` on body). */
+.slides-companion-over-text body:not([style*='cursor: none']) .punch-viewer-svgpage-svgcontainer {
+  cursor: text;
+}

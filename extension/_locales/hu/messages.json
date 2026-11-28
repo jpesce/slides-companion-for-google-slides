@@ -134,6 +134,11 @@
   "warning5": { "message": "5 perccel a vége előtt" },
   "warning5Hint": { "message": "hosszú előadásokhoz és workshopokhoz" },
 
+  "editTextName": { "message": "Gyors szerkesztés" },
+  "editTextSummary": { "message": "Szöveg módosítása prezentálás közben" },
+  "editTextAbout": { "message": "Teljes képernyős diavetítés közben kattintson a dián lévő szövegre, és gépeljen, ahogy a szerkesztőben. Mindenki látja, ahogy gépel, és a prezentációba is mentődik. Nyomja meg az Esc billentyűt, vagy kattintson máshová a dián, és a diavetítés folytatódik." },
+  "editTextOnClick": { "message": "Gépelés a szövegbe kattintásra teljes képernyős diavetítésben" },
+  "editTextOnClickHint": { "message": "a távirányító továbbra is a következő diára lép, vagy az Esc megnyomásával befejezheti a szerkesztést" },
   "liveEditsName": { "message": "Élő változtatások" },
   "liveEditsSummary": { "message": "Prezentálás közben is látszanak" },
   "liveEditsAbout": { "message": "Ha a prezentációt prezentálás közben szerkesztik – Ön egy másik lapon vagy valaki más –, a diavetítés néhány másodpercen belül megmutatja a változást. A többi dia észrevétlenül frissül." },

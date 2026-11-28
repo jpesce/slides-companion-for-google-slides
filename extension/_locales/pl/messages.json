@@ -134,6 +134,11 @@
   "warning5": { "message": "5 minut przed końcem" },
   "warning5Hint": { "message": "przy długich wystąpieniach i warsztatach" },
 
+  "editTextName": { "message": "Szybka edycja" },
+  "editTextSummary": { "message": "Zmieniaj tekst podczas prezentacji" },
+  "editTextAbout": { "message": "Podczas pokazu slajdów na pełnym ekranie kliknij tekst na slajdzie i pisz, tak jak w edytorze. Wszyscy widzą tekst na bieżąco, a zmiany zapisują się w prezentacji. Naciśnij Esc lub kliknij w innym miejscu slajdu, a pokaz będzie kontynuowany." },
+  "editTextOnClick": { "message": "Pisz w tekście po kliknięciu go podczas pokazu slajdów na pełnym ekranie" },
+  "editTextOnClickHint": { "message": "pilot nadal przechodzi do następnego slajdu, a Esc kończy edycję" },
   "liveEditsName": { "message": "Zmiany na żywo" },
   "liveEditsSummary": { "message": "Widoczne podczas prezentacji" },
   "liveEditsAbout": { "message": "Gdy ktoś edytuje prezentację w trakcie jej pokazu – Ty w innej karcie lub inna osoba – pokaz slajdów wyświetli zmianę w ciągu kilku sekund. Pozostałe slajdy aktualizują się niepostrzeżenie." },

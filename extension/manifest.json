@@ -50,6 +50,7 @@
         "spotlight.js",
         "scroll.js",
         "live-edits.js",
+        "edit-text.js",
         "notes.js",
         "presenter-view.js",
         "shortcuts.js"
@@ -89,13 +90,14 @@
         "zoom.js",
         "ink.js",
         "stage.js",
+        "edit-text.js",
         "links.js",
         "spotlight.js",
         "notes.js",
         "presenter-view.js",
         "shortcuts.js"
       ],
-      "css": ["palette.css", "spotlight.css", "zoom.css"],
+      "css": ["palette.css", "spotlight.css", "zoom.css", "edit-text.css"],
       "all_frames": true,
       "run_at": "document_start"
     },

@@ -114,6 +114,7 @@ for (const locale of Object.keys(locales).filter((locale) => locale !== 'en')) {
         ['zoomName', 'zoomSummary'],
         ['penName', 'penSummary'],
         ['timerName', 'timerSummary'],
+        ['editTextName', 'editTextSummary'],
         ['liveEditsName', 'liveEditsSummary'],
       ]) {
         const tab = dialog.getByRole('tab', { name: text(name), exact: true });

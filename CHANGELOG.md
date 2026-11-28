@@ -4,6 +4,7 @@ What changed in each version, newest first. Each version's section becomes its t
 
 ## v1.0.1 - Unreleased
 
+- **Quick edit:** during a full screen slideshow, click the text in a text box or shape and type, as you would in the editor. Everyone sees it as you type, and it's saved in the deck. Select words with the keys or the mouse, and click other text to type there. Press <kbd>Esc</kbd>, or click off the text, and the slideshow carries on. Clicked text by mistake? Your clicker still moves the slideshow on, and so does a click off the text until you type. You can turn it off in Settings.
 - The companion in Slides' toolbar smiles a moment after you click him, not only while the button is down.
 
 ## v1.0.0 - 2026-11-26
