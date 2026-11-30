@@ -97,10 +97,28 @@
   const current = new Map();
   let svgApi = null;
 
-  const deckOrder = () =>
-    [...document.querySelectorAll('.punch-filmstrip-thumbnail[data-slide-page-id]')]
-      .map((thumbnail) => thumbnail.dataset.slidePageId)
-      .join(' ') + ` / ${window.SK_viewerDataApi?.getSlidePageCount?.()}`;
+  // The deck's order, as far as the slide strip has drawn it: each slide drawn by its place in the
+  // deck (its thumbnail's background is "filmstrip-slide-<place>-<page>-bg"), and how many slides
+  // there are. Which thumbnails the strip draws changes with its height and scroll (Present and
+  // edit lays it out afresh, present-edit.js), so two orders differ only in their count, or where
+  // both drew a place.
+  function deckOrder() {
+    const places = new Map();
+    for (const background of document.querySelectorAll(
+      '.filmstrip g[id^="filmstrip-slide-"][id$="-bg"]',
+    )) {
+      const [, place, page] = background.id.match(/^filmstrip-slide-(\d+)-(.+)-bg$/) ?? [];
+      if (page) places.set(Number(place), page);
+    }
+    return { count: window.SK_viewerDataApi?.getSlidePageCount?.(), places };
+  }
+  const reordered = (before, now) =>
+    before.count !== now.count ||
+    [...now.places].some(
+      ([place, page]) => before.places.has(place) && before.places.get(place) !== page,
+    );
+  const orderText = ({ count, places }) =>
+    `${[...places].sort(([a], [b]) => a - b).join(' ')} / ${count}`;
 
   watch('SK_svgDataApi', (proto) => {
     hook(
@@ -150,7 +168,7 @@
     const changed = [...current]
       .filter(([pageId, print]) => print && got.has(pageId) && got.get(pageId) !== print)
       .map(([pageId]) => pageId);
-    return { changed, moved: orders.has(frame) && orders.get(frame) !== deckOrder() };
+    return { changed, moved: orders.has(frame) && reordered(orders.get(frame), deckOrder()) };
   }
 
   document.addEventListener(CHECK_EVENT, async (event) => {
@@ -169,7 +187,7 @@
     // What the edits so far add up to, to tell when they've stopped.
     const version = fingerprint(
       JSON.stringify([...current].filter(([pageId]) => shown?.changed.includes(pageId))) +
-        deckOrder(),
+        orderText(deckOrder()),
     );
     document.dispatchEvent(
       new CustomEvent(RESULT_EVENT, {

@@ -49,6 +49,119 @@
       Boolean(doc.querySelector('#textboxButton, #sketchy-arrange-menu')),
     // Sent on the slideshow's document when its slide changes.
     SLIDE_CHANGED: 'slides-companion-slide-changed',
+    // The slideshow's ⋮ menu's "Exit slideshow", by its icon.
+    exitSlideshowItem: (doc = document) =>
+      doc.querySelector('.punch-viewer-navbar-menu .docs-icon-close')?.closest('.goog-menuitem') ??
+      null,
+    // In the editor, what holds a slideshow started from it, with its player inside: full screen, or
+    // over the window (.punch-full-window-overlay) once it has left full screen.
+    slideshowContainer: '.punch-full-screen-element',
+    // The editor during a slideshow, under which Slides' stylesheet hides the slide the editor shows
+    // (and the slide strip's thumbnails), which it goes on updating.
+    editorPresenting: '#docs-editor.punch-fullscreen-present',
+
+    // ----- The editor around the slide (Present and edit, present-edit.js) -----
+    // The menu under the Slideshow button's arrow, and its "Start from beginning", by its icon.
+    presentMenu: '.punch-present-menu',
+    fromBeginningItem: (menu) =>
+      menu.querySelector('.docs-icon-filter-1-18x18')?.closest('.goog-menuitem') ?? null,
+    // The editor's title, menus and toolbar, at the top.
+    editorChrome: '#docs-chrome',
+    // The rest of the editor around the slide: the slide strip's buttons, the speaker notes and
+    // their dragger, and the side panels on the right (Keep, Calendar…; Templates, Media…).
+    editorSides: [
+      '#filmstrip-controls',
+      '#speakernotes-container',
+      '.docs-companion-app-switcher-container',
+      '#content-library-rail-server-rendered-refreshed',
+    ],
+    // The slide strip, down to what scrolls it. Slides lays the slide out in the room the strip's
+    // width leaves, and draws a thumbnail only once the strip has scrolled to it (around the slide
+    // shown): so hidden, the strip is kept as tall as it is, with no width, to go on drawing.
+    slideStrip: ['.filmstrip', '#filmstrip', '.punch-filmstrip-scroll'],
+    // What the slide sits in, painted Slides' grey: down to the frame it's drawn in, which has a
+    // border. Slides sets the width of #docs-editor itself, less the side panel's.
+    editorBackdrop: [
+      '#docs-editor-container',
+      '#docs-editor',
+      '#two-panel-layout',
+      '#slides-view',
+      '#workspace-container',
+      '#workspace',
+    ],
+    editorWidth: '#docs-editor',
+    slideFrame: '#canvas',
+    // What takes the pointer's moves over the slide, from which Slides outlines the shape under
+    // the pointer (by the pointer's position).
+    slideArea: '#workspace',
+    // Slides' hidden text input, which takes the editor's keys.
+    textInput: 'iframe.docs-texteventtarget-iframe',
+    // Where the editor draws the slide it shows, each slide in an <svg> of its own.
+    editorSlides: '#pages',
+    // An empty placeholder on a slide in the editor: outlined faintly, as no other shape is, with a
+    // prompt for its text ("Click to add title"), both of which the slideshow leaves out. Chosen,
+    // its outline turns blue, and typed in, the prompt goes.
+    emptyPlaceholderOutline: '#pages path[stroke-opacity="0.24"]',
+    emptyPlaceholderPrompt: '#pages g:has(> g > path[stroke-opacity="0.24"]) .sketchy-text-content',
+    // The slide the editor shows, by its page id, which Slides keeps in the address
+    // ("#slide=id.<page>"). (It keeps the slides it has shown drawn, hidden.)
+    editorSlideId: () => location.hash.match(/slide=id\.([^&]+)/)?.[1] ?? null,
+    // The slides the strip has drawn, by their place in the deck (from 0): each thumbnail's
+    // background is "filmstrip-slide-<place>-<page>-bg".
+    drawnSlides: (doc = document) =>
+      new Map(
+        [...doc.querySelectorAll('.filmstrip g[id^="filmstrip-slide-"][id$="-bg"]')]
+          .map((background) => background.id.match(/^filmstrip-slide-(\d+)-(.+)-bg$/))
+          .filter(Boolean)
+          .map(([, place, page]) => [Number(place), page]),
+      ),
+    // How many slides the deck has, and where in the strip one is, from the thumbnails drawn: the
+    // strip is as tall as all its thumbnails, each the same distance below the one before
+    // (transform="translate(0 113)").
+    stripLayout: (doc = document) => {
+      const strip = doc.querySelector('.punch-filmstrip-thumbnails');
+      const drawn = [...doc.querySelectorAll('.punch-filmstrip-thumbnail')]
+        .map((thumbnail) => ({
+          place: Number(
+            thumbnail
+              .querySelector('g[id^="filmstrip-slide-"][id$="-bg"]')
+              ?.id.match(/^filmstrip-slide-(\d+)-/)?.[1],
+          ),
+          top: Number(
+            thumbnail.getAttribute('transform')?.match(/translate\([^,\s]+[,\s]+([^)]+)\)/)?.[1],
+          ),
+        }))
+        .filter(({ place, top }) => Number.isFinite(place) && Number.isFinite(top))
+        .sort((a, b) => a.place - b.place);
+      const height = parseFloat(strip?.getAttribute('height'));
+      if (!drawn.length || !Number.isFinite(height)) return null;
+      const [first, last] = [drawn[0], drawn.at(-1)];
+      // One slide drawn: the deck's only one, as the strip draws all it shows.
+      const step =
+        last.place > first.place
+          ? (last.top - first.top) / (last.place - first.place)
+          : height - first.top;
+      const top = (place) => first.top + (place - first.place) * step;
+      return { count: Math.max(last.place + 1, Math.round((height - top(0)) / step)), top, step };
+    },
+    stripScroller: '.punch-filmstrip-scroll',
+    // The editor's zoom, in its toolbar: a box that takes a zoom typed in Slides' words ("Fit",
+    // "200%"), and opens a list of them with Arrow Down, Fit first, an item of which it names
+    // (aria-activedescendant).
+    zoomBox: '#zoomSelect input',
+    // One of Slides' menus or dialogs open (or one of ours), which Esc closes first.
+    popupOpen: (doc = document) =>
+      [...doc.querySelectorAll('.goog-menu, [role="dialog"], [role="alertdialog"]')].some(
+        (element) => element.checkVisibility({ visibilityProperty: true }),
+      ),
+    // Whether something on the slide is chosen, or typed in: the editor outlines a chosen object
+    // in this blue, and its toolbar shows the slide's own buttons (Layout, Theme…) only while
+    // nothing is.
+    somethingChosen: (doc = document) => {
+      if (doc.querySelector(`${slides.editorSlides} path[stroke="#8ab4f8"]`)) return true;
+      const slideButton = doc.querySelector('.punch-dynamic-toolbar-menu-button');
+      return Boolean(slideButton?.closest('[style*="display: none"]'));
+    },
   };
   globalThis.slidesCompanion.slides = slides;
 

@@ -347,14 +347,14 @@
     let fullScreenToRestore = null;
     const FULL_SCREEN_CHANGES = ['fullscreenchange', 'webkitfullscreenchange'];
 
-    // Keeps the slideshow going through the browser leaving full screen as the window opens.
-    // Returns what stops it, once the window is open (or didn't open).
+    // Keeps the slideshow going through the browser leaving full screen as the window opens; and
+    // where full screen's to go back to, `fullScreen` (what's full screen now, unless Present and
+    // edit says, present-edit.js). Returns what stops it, once the window is open (or didn't open).
     // While any opening does, the page says so (`data-slides-companion-opening-notes`), for the
     // tests to wait on.
     let keeping = 0;
-    function keepSlideshowThroughOpening() {
-      const fullScreen = document.fullscreenElement;
-      if (!fullScreen) return () => {};
+    function keepSlideshowThroughOpening(fullScreen = document.fullscreenElement) {
+      if (!fullScreen || !document.fullscreenElement) return () => {};
       const marked = document.documentElement.dataset;
       keeping++;
       marked.slidesCompanionOpeningNotes = '';
@@ -377,7 +377,8 @@
       return (opened) => (opened ? setTimeout(stop, 1500) : stop());
     }
 
-    // Floating presenter view opens a window the same way (presenter-view.js).
+    // Floating presenter view opens a window the same way (presenter-view.js), and Present and edit
+    // leaves full screen so, after the browser left it under it (present-edit.js).
     globalThis.slidesCompanion.keepSlideshowThroughOpening = keepSlideshowThroughOpening;
 
     // Closing the window can take the browser out of full screen too, where full screen is a space
@@ -409,6 +410,20 @@
       showWindowed();
     }
     FULL_SCREEN_CHANGES.forEach((type) => window.addEventListener(type, keepThroughClosing, true));
+    // Leaving full screen on purpose (Present and edit's Esc, present-edit.js) after the window
+    // closed with the browser still full screen, as it stays outside macOS: not the closing.
+    globalThis.slidesCompanion.leaveFullScreen = () => {
+      if (lastWindow?.closed) lastWindow = null;
+      return document.exitFullscreen();
+    };
+
+    // Present and edit, shown over a slideshow out of full screen and going back to it
+    // (present-edit.js): the way back to full screen is to what's shown.
+    globalThis.slidesCompanion.restoreFullScreenTo = (element) => {
+      if (!fullScreenToRestore) return;
+      fullScreenToRestore = element;
+      showWindowed();
+    };
 
     const restoreFullScreen = () => fullScreenToRestore?.requestFullscreen().catch(() => {});
     document.addEventListener(FULL_SCREEN_EVENT, restoreFullScreen);
@@ -486,7 +501,8 @@
       watch();
 
       // During a slideshow, the keys a clicker or the keyboard sends here go on to it, so it still
-      // answers while this window has the focus. Shift+S closes it, and ⌘+Shift+F is full screen.
+      // answers while this window has the focus; during Present and edit (present-edit.js), a
+      // clicker's go on to the editor. Shift+S closes it, and ⌘+Shift+F is full screen.
       for (const type of ['keydown', 'keyup']) {
         doc.addEventListener(type, (event) => {
           if (isToggleKey(event)) {
@@ -496,6 +512,12 @@
           if (isFullScreenKey(event)) {
             event.preventDefault();
             if (type === 'keydown') restoreFullScreen();
+            return;
+          }
+          const presentEdit = globalThis.slidesCompanion.presentEdit;
+          if (presentEdit?.isOn() && presentEdit.CLICKER_KEYS.includes(event.key)) {
+            event.preventDefault();
+            if (type === 'keydown') presentEdit.send(event.key);
             return;
           }
           const show = slideshow();

@@ -23,7 +23,7 @@
         "https://docs.google.com/presentation/*/present*",
         "https://docs.google.com/presentation/*/localpresent*"
       ],
-      "js": ["presenter-view-main.js", "live-edits-main.js"],
+      "js": ["presenter-view-main.js", "live-edits-main.js", "present-edit-main.js"],
       "world": "MAIN",
       "run_at": "document_start"
     },
@@ -53,6 +53,7 @@
         "edit-text.js",
         "notes.js",
         "presenter-view.js",
+        "present-edit.js",
         "shortcuts.js"
       ],
       "css": [
@@ -60,7 +61,8 @@
         "companion.css",
         "settings-dialog.css",
         "spotlight.css",
-        "live-edits.css"
+        "live-edits.css",
+        "present-edit.css"
       ],
       "run_at": "document_idle"
     },
@@ -95,6 +97,7 @@
         "spotlight.js",
         "notes.js",
         "presenter-view.js",
+        "present-edit.js",
         "shortcuts.js"
       ],
       "css": ["palette.css", "spotlight.css", "zoom.css", "edit-text.css"],

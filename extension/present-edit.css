@@ -1,0 +1,175 @@
+/* Present and edit (present-edit.js): its bar at the bottom of the screen and the bar's menus,
+   copies of the slideshow's own (Slides' punch-viewer-navbar and punch-viewer-navbar-menu, in the
+   slideshow's page, whose stylesheet the editor hasn't), as measured there. The slideshow has the
+   same colours in Slides' light and dark themes, and so do these. */
+
+.slides-companion-present-bar {
+  position: fixed;
+  z-index: 995;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #f8fafd;
+  box-shadow:
+    0 1px 2px 0 rgb(0 0 0 / 30%),
+    0 2px 6px 2px rgb(0 0 0 / 15%);
+  color: #1f1f1f;
+  font:
+    400 13px Roboto,
+    RobotoDraft,
+    Helvetica,
+    Arial,
+    sans-serif;
+  user-select: none;
+  transition: opacity 0.25s linear;
+}
+
+.slides-companion-present-bar[dir='rtl'] {
+  right: 20px;
+  left: auto;
+}
+
+.slides-companion-present-bar[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slides-companion-present-button {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  margin: 2px;
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+}
+
+.slides-companion-present-button svg,
+.slides-companion-present-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: #3c4043;
+}
+
+/* Previous and next point the other way where Slides reads right to left. */
+.slides-companion-present-bar[dir='rtl'] [data-go] svg {
+  transform: scaleX(-1);
+}
+
+.slides-companion-present-page {
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 8px;
+  margin: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+}
+
+.slides-companion-present-page > span {
+  display: inline-block;
+  min-width: 26px;
+  line-height: 28px;
+  text-align: center;
+  vertical-align: top;
+}
+
+.slides-companion-present-button:hover,
+.slides-companion-present-button:focus-visible,
+.slides-companion-present-button[aria-expanded='true'],
+.slides-companion-present-page:hover,
+.slides-companion-present-page:focus-visible,
+.slides-companion-present-page[aria-expanded='true'] {
+  background: #fff;
+}
+
+.slides-companion-present-button:active {
+  background: rgb(255 255 255 / 70%);
+}
+
+/* The bar's menus: the slide picker, and the options menu. */
+.slides-companion-present-menu {
+  position: fixed;
+  z-index: 1001;
+  box-sizing: border-box;
+  min-width: 250px;
+  max-height: calc(100vh - 96px);
+  padding: 8px 0;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #f8fafd;
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 30%),
+    0 4px 8px 3px rgb(0 0 0 / 15%);
+  color: #1f1f1f;
+  font:
+    400 14px Roboto,
+    RobotoDraft,
+    Helvetica,
+    Arial,
+    sans-serif;
+  outline: none;
+  user-select: none;
+}
+
+.slides-companion-present-menuitem {
+  position: relative;
+  display: flex;
+  padding: 2px 0;
+  padding-inline-start: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.slides-companion-present-menuitem[data-highlighted] {
+  background: #fff;
+}
+
+.slides-companion-present-content {
+  display: flex;
+  flex: 1;
+  padding: 8px 16px;
+  line-height: 16px;
+}
+
+.slides-companion-present-label {
+  padding-inline-end: 6px;
+}
+
+.slides-companion-present-accel {
+  margin-inline-start: auto;
+  padding-inline-start: 24px;
+  color: #444746;
+}
+
+.slides-companion-present-icon {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 18px;
+  width: 22px;
+  height: 22px;
+}
+
+.slides-companion-present-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* The slide shown, in the slide picker. */
+.slides-companion-present-menuitem[aria-checked='true'] {
+  font-weight: 700;
+}
+
+.slides-companion-present-separator {
+  margin: 6px 0;
+  margin-inline-start: 22px;
+  border-top: 1px solid rgb(196 199 197 / 50%);
+}

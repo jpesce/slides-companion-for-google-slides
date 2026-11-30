@@ -6,6 +6,8 @@
 {
   const { text, settings, arrows } = globalThis.slidesCompanion;
   const IN_SLIDESHOW = globalThis.slidesCompanion.slides.inSlideshow;
+  // "macOS" from userAgentData, "MacIntel" from the older navigator.platform.
+  const MAC = /mac/i.test(navigator.userAgentData?.platform || navigator.platform);
   // Slides' own classes, which give our section Slides' look.
   const SLIDES = 'appsElementsKeyboardShortcutsDialog';
   const OURS = 'slides-companion-shortcuts';
@@ -19,7 +21,21 @@
     const { forward, back } = arrows();
     // Keys named as Slides names them in this dialog, in its language.
     const named = (key) => text(key).split(' ');
+    const presentEditKeys = [
+      MAC
+        ? ['⌘', ...named('dialogKeyOption'), ...named('dialogKeyEnter')]
+        : [...named('dialogKeyCtrl'), ...named('dialogKeyAlt'), ...named('dialogKeyEnter')],
+    ];
     return [
+      // The slides full screen and still editable, for an editor of the deck (present-edit.js); and
+      // from a slideshow started from the editor, switching to it and back.
+      !IN_SLIDESHOW &&
+        globalThis.slidesCompanion.slides.canEdit() && ['shortcutPresentEdit', presentEditKeys],
+      IN_SLIDESHOW &&
+        globalThis.slidesCompanion.presentEditHere?.() && [
+          'shortcutPresentEditSwitch',
+          presentEditKeys,
+        ],
       // During a slideshow, Space is Slides' (next slide).
       !IN_SLIDESHOW && ['shortcutSpotlight', [named('dialogKeySpace')]],
       spotlight && ['shortcutNextImage', [[forward], ['↓']]],

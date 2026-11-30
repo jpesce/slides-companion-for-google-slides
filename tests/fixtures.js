@@ -284,6 +284,59 @@ export async function flownIn(locator) {
 
 export const zoomSettled = (show) => stopsChanging(() => slideZoom(show));
 
+// The test browser can't edit the deck, so this stands in for an edit (`edit`): the editor's copy
+// of a slide gets a different first word, and its thumbnail in the filmstrip is redrawn, as when
+// it's edited. The word changes inside Slides, under the extension's watch on it
+// (live-edits-main.js), so the extension sees what each player gets, as it does a real edit; it's
+// put in on the editor's page before the slideshow starts, when Slides puts its data on the window.
+export async function standInForEdits(page) {
+  await page.evaluate(() => {
+    window.edits = {};
+    const watched = Object.getOwnPropertyDescriptor(window, 'SK_svgDataApi');
+    const changed = new WeakSet();
+    Object.defineProperty(window, 'SK_svgDataApi', {
+      configurable: true,
+      enumerable: true,
+      get: watched.get,
+      set(api) {
+        const proto = api && Object.getPrototypeOf(api);
+        if (proto && !changed.has(proto)) {
+          changed.add(proto);
+          const requestPage = proto.requestPage3;
+          proto.requestPage3 = function (id, prefetch, onImages, onSvg) {
+            return requestPage.call(this, id, prefetch, onImages, function (svg, ...rest) {
+              let edited = window.edits[id]
+                ? svg.replace(/>[^<\s][^<]{2,}</, `>${window.edits[id]}<`)
+                : svg;
+              // As Slides numbers some ids when it's busy: both numbers differ from one drawing to the next.
+              if (window.renumbered)
+                edited = edited.replace(
+                  /\be(\d+)_(\d+)\b/g,
+                  (_, draw, item) => `e${+draw + 5}_${+item + 9}`,
+                );
+              return onSvg.call(this, edited, ...rest);
+            });
+          };
+        }
+        watched.set.call(this, api);
+      },
+    });
+  });
+}
+
+export async function edit(page, slideId, word) {
+  await page.evaluate(
+    ([slideId, word]) => {
+      if (word) window.edits[slideId] = word;
+      else delete window.edits[slideId];
+      document.querySelector(
+        `.punch-filmstrip-thumbnail[data-slide-page-id="${slideId}"]`,
+      ).dataset.edited = word ?? '';
+    },
+    [slideId, word],
+  );
+}
+
 // Spotlight's stage, where it shows pictures and pages, in the editor or a slideshow.
 export const stage = (page) => page.locator('.slides-companion-spotlight');
 

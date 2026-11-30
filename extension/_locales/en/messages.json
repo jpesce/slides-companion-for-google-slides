@@ -28,6 +28,26 @@
     "message": "Shift",
     "description": "The Shift key as Slides names it in its menus (\"Shift+L\", Turn on the pen, in the slideshow's ⋮ menu). Filled from Slides, not translated."
   },
+  "keyOption": {
+    "message": "Option",
+    "description": "The Option key as Slides names it in its menus and its Keyboard shortcuts dialog, on a Mac (\"⌘+Option+M\", Comment, in its Insert menu). Filled from Slides, not translated."
+  },
+  "keyAlt": {
+    "message": "Alt",
+    "description": "The Alt key as Slides names it in its menus and its Keyboard shortcuts dialog, on Windows, Linux and ChromeOS (\"Ctrl+Alt+M\", Comment, in its Insert menu). Filled from Slides, not translated."
+  },
+  "keyCtrl": {
+    "message": "Ctrl",
+    "description": "The Ctrl key as Slides names it in its menus, on Windows, Linux and ChromeOS (\"Ctrl+Shift+Enter\", Start from beginning, under the Slideshow button's arrow). Filled from Slides, not translated."
+  },
+  "keyEnter": {
+    "message": "Enter",
+    "description": "The Enter key as Slides names it in its menus (\"⌘+Shift+Enter\", Start from beginning, under the Slideshow button's arrow). Filled from Slides, not translated."
+  },
+  "keyEsc": {
+    "message": "Esc",
+    "description": "The Escape key as Slides names it in the slideshow's ⋮ menu (\"Esc\", beside Exit slideshow). Filled from Slides, not translated."
+  },
   "dialogKeySpace": {
     "message": "Space",
     "description": "The Space bar as Slides names it in its Keyboard shortcuts dialog (Next, during a slideshow), with any word Slides puts by a named key there (Hebrew \"מקש רווח\"). Each word is a key cap of its own, as in Slides. Filled from Slides, not translated."
@@ -47,6 +67,22 @@
   "dialogKeyEnd": {
     "message": "End",
     "description": "The End key as Slides names it in its Keyboard shortcuts dialog (Last slide). Filled from Slides, not translated."
+  },
+  "dialogKeyOption": {
+    "message": "Option",
+    "description": "The Option key as Slides names it in its Keyboard shortcuts dialog, on a Mac (Zoom out). Filled from Slides, not translated."
+  },
+  "dialogKeyAlt": {
+    "message": "Alt",
+    "description": "The Alt key as Slides names it in its Keyboard shortcuts dialog, on Windows, Linux and ChromeOS (Zoom out). Filled from Slides, not translated."
+  },
+  "dialogKeyCtrl": {
+    "message": "Ctrl",
+    "description": "The Ctrl key as Slides names it in its Keyboard shortcuts dialog, on Windows, Linux and ChromeOS (Zoom out). Filled from Slides, not translated."
+  },
+  "dialogKeyEnter": {
+    "message": "Enter",
+    "description": "The Enter key in Slides' Keyboard shortcuts dialog, where Slides itself names none: as its menus name it, written as the dialog writes its other keys."
   },
   "spotlightClose": {
     "message": "Close",
@@ -147,6 +183,35 @@
     "message": "Click to add speaker notes",
     "description": "What an empty speaker notes box says, until Slides has shown its own."
   },
+  "presentEditMenuItem": {
+    "message": "Present and edit",
+    "description": "Under the Slideshow button's arrow, after Slides' \"Start from beginning\" (and in the slideshow's ⋮ menu, before \"Exit slideshow\"): shows the slides full screen, as a slideshow does, but still editable, so the presenter can change them in front of the audience. Short, like Slides' own items there."
+  },
+  "presentEditPicker": {
+    "message": "Open the slide picker",
+    "description": "The tooltip of the slide number in the bar at the bottom of the screen, as Slides' slideshow names its own. Filled from Slides, not translated."
+  },
+  "presentEditSlide": {
+    "message": "Slide $NUMBER$",
+    "description": "A slide in the slide picker, as Slides' slideshow names its own. Filled from Slides, not translated.",
+    "placeholders": { "number": { "content": "$1", "example": "3" } }
+  },
+  "presentEditOptions": {
+    "message": "Open the options menu",
+    "description": "The tooltip of the ⋮ button in the bar at the bottom of the screen, as Slides' slideshow names its own. Filled from Slides, not translated."
+  },
+  "presentEditFullScreen": {
+    "message": "Enter full screen",
+    "description": "In the ⋮ menu, while the slides aren't full screen, as Slides' slideshow names its own. Filled from Slides, not translated."
+  },
+  "presentEditStop": {
+    "message": "Stop presenting",
+    "description": "In the ⋮ menu, where Slides' slideshow has \"Exit slideshow\": goes back to the editor as it was, with the slides still as they've been changed."
+  },  "presentEditBackToSlideshow": {
+    "message": "Back to slideshow",
+    "description": "In the ⋮ menu, in place of Stop presenting, when Present and edit was switched to from the slideshow: goes back to the slideshow, on the slide shown, as it was when it was left."
+  },
+
 
   "timer": {
     "message": "Timer",
@@ -591,6 +656,14 @@
     "message": "Open or close floating notes while presenting",
     "description": "In Slides' Keyboard shortcuts dialog."
   },
+  "shortcutPresentEdit": {
+    "message": "Present and edit, or stop",
+    "description": "In Slides' Keyboard shortcuts dialog: shows the slides full screen and still editable (Present and edit, under the Slideshow button's arrow), or goes back to the editor."
+  },  "shortcutPresentEditSwitch": {
+    "message": "Present and edit, or back to slideshow",
+    "description": "In the slideshow's Keyboard shortcuts dialog: switches to Present and edit on the slide shown, or from there back to the slideshow (Back to slideshow, in its ⋮ menu)."
+  },
+
   "shortcutClosePage": {
     "message": "Close a page opened over the slide",
     "description": "In Slides' Keyboard shortcuts dialog: a page a link opened during a slideshow."

@@ -8,7 +8,8 @@
 // silenced: the editor ends the slideshow through it. See live-edits-main.js for what's done in the
 // editor page's own world.
 {
-  const { inSlideshow, slideId, slideLabel, penOn } = globalThis.slidesCompanion.slides;
+  const { inSlideshow, slideId, slideLabel, penOn, editorSlideId, drawnSlides } =
+    globalThis.slidesCompanion.slides;
   const IN_EDITOR = window === window.top && !inSlideshow;
   const PLAYER = 'iframe.punch-present-iframe';
   // To and from live-edits-main.js.
@@ -31,9 +32,16 @@
   const GOING_MS = 600;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Present and edit, shown over the slideshow (present-edit.js), shows the deck as it is now, and
+  // the slideshow is to come back showing the same: while it's shown, and until the slideshow has
+  // caught up after it (catchUp), edits show whatever the setting, out of sight, and the slideshow
+  // goes to the slide Present and edit shows.
+  const presentEditing = () => 'slidesCompanionPresentEditOver' in document.documentElement.dataset;
+  let catchingUp = false;
   // When the slide on screen changes: 'now', 'later' (once you've moved to another slide) or 'off'
   // (see settings.js).
-  const updates = () => globalThis.slidesCompanion.settings.get('liveEdits');
+  const updates = () =>
+    presentEditing() || catchingUp ? 'now' : globalThis.slidesCompanion.settings.get('liveEdits');
   // The slides the presenter typed into during the slideshow (edit-text.js marks <html> once they
   // have). The setting is about edits made elsewhere: their own typing is meant to be seen, so such
   // a slide shows its new version right away, whatever the setting. Set to "off", that new version
@@ -56,6 +64,8 @@
     slideId(doc) ??
     new URLSearchParams(doc?.defaultView?.location.search).get('slide')?.replace(/^id\./, '');
   const numberOf = (doc) => Number(slideLabel(doc)?.match(/\d+/)?.[0]);
+  // The slide the player on screen is to show: its own, or the one Present and edit shows over it.
+  const targetOf = (doc) => (presentEditing() && editorSlideId()) || slideOf(doc);
 
   // Keys, as Slides reads them.
   function press(doc, key, shiftKey = false) {
@@ -130,13 +140,18 @@
       // Nothing to show, or edits undone.
       lastVersion = null;
       edited = null;
-      return discard();
+      discard();
+      return caughtUp();
     }
+    // Catching up, the slide on screen may be as it is already: the rest follows.
+    const doc = shownPlayer()?.contentDocument;
+    if (catchingUp && slideOf(doc) === targetOf(doc) && !changed.includes(slideOf(doc)))
+      slideReady();
     if (result.version !== lastVersion) {
-      // Still being edited.
+      // Still being edited; or, catching up, done.
       lastVersion = result.version;
       if (copy && !copy.revealing) discard();
-      return scheduleCheck();
+      if (!catchingUp) return scheduleCheck();
     }
     if (typing()) return scheduleCheck();
     edited = new Set(changed);
@@ -241,23 +256,19 @@
       return;
     // The copy is out of sight: its transitions and animations needn't play out.
     finishAnimations(copyDoc);
-    const target = slideOf(doc);
+    const target = targetOf(doc);
     const at = slideOf(copyDoc);
     if (!target || !at || copy.stuck === target || performance.now() < copy.until || !calm(doc))
       return;
     if (at !== target) {
       // The copy starts where the slideshow started. It's taken to the slide on screen as you can
       // in any slideshow, typing its number and Enter: the number on screen, or, if slides were
-      // moved, its place in the filmstrip.
+      // moved, its place in the deck (a slideshow numbers skipped slides too). To the slide
+      // Present and edit shows, by its place.
       const tries = copy.tries.get(target) ?? 0;
       copy.tries.set(target, tries + 1);
-      const thumbnails = [
-        ...document.querySelectorAll('.punch-filmstrip-thumbnail[data-slide-page-id]'),
-      ];
-      const number = [
-        numberOf(doc),
-        thumbnails.findIndex((thumbnail) => thumbnail.dataset.slidePageId === target) + 1,
-      ][tries];
+      const place = [...drawnSlides()].find(([, page]) => page === target)?.[0] ?? -1;
+      const number = (target === slideOf(doc) ? [numberOf(doc), place + 1] : [place + 1])[tries];
       if (!number) copy.stuck = target;
       else for (const key of [...String(number), 'Enter']) press(copyDoc, key);
       copy.until = performance.now() + GOING_MS;
@@ -298,7 +309,9 @@
 
   // A calm moment: not mid-transition or animation, not zoomed in or with an image spotlit, no menu
   // open, no video on the slide (your camera aside), no button held (drawing with the pen, say).
+  // Any moment, while the slideshow's out of sight under Present and edit.
   function calm(doc) {
+    if (presentEditing()) return true;
     if (
       doc.documentElement.classList.contains('slides-companion-zoomed') ||
       doc.querySelector('.slides-companion-spotlight, :active')
@@ -477,7 +490,8 @@
     frame.dataset.slidesCompanionPlayer = 'shown';
     shown.dataset.slidesCompanionPlayer = 'replaced';
     frame.style.pointerEvents = '';
-    frame.focus();
+    // Under Present and edit, the keyboard is the editor's until the slideshow comes back.
+    if (!presentEditing()) frame.focus();
     if (pen) press(copyDoc, 'L', true);
     if (laser) press(copyDoc, 'l');
     if (presenterView) takeOverPresenterView(copyDoc);
@@ -490,10 +504,11 @@
       if (copy?.frame === frame) copy = null;
       edited = null;
       lastVersion = null;
+      if (catchingUp) slideReady();
       // Edits made while the copy loaded.
       scheduleCheck();
     };
-    if (dissolve && !reducedMotion.matches) {
+    if (dissolve && !reducedMotion.matches && !presentEditing()) {
       frame.style.transition = `opacity ${DISSOLVE_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`;
       frame.style.opacity = '1';
       setTimeout(done, DISSOLVE_MS);
@@ -567,7 +582,53 @@
       lastVersion = null;
       edited = null;
       discard();
+      caughtUp();
     }
+  }
+
+  // ----- Catching up, for Present and edit -----
+
+  // Present and edit going back to the slideshow (present-edit.js) waits for it to show the slide
+  // as it is now: the slide on screen unedited, or a copy shown. Meanwhile, and until the player on
+  // screen has the whole deck as it is (or for this long at most), edits show whatever the setting.
+  // Slides doesn't redraw thumbnails while Present and edit hides the slide strip, which is how
+  // edits are noticed: it names the slides it showed, which are checked now (and each as it's left,
+  // `hint`).
+  const CATCH_UP_MS = 20000;
+  let slideWaiters = [];
+  let catchUpTimer = 0;
+  function catchUp(pages = []) {
+    if (!running() || gaveUp) return Promise.resolve();
+    catchingUp = true;
+    clearTimeout(catchUpTimer);
+    catchUpTimer = setTimeout(caughtUp, CATCH_UP_MS);
+    sync();
+    const ready = new Promise((resolve) => slideWaiters.push(resolve));
+    for (const page of pages) hinted.add(page);
+    clearTimeout(checkTimer);
+    checkTimer = 0;
+    runCheck();
+    return ready;
+  }
+  function hint(pages) {
+    if (!watching) return;
+    for (const page of pages) hinted.add(page);
+    scheduleCheck();
+  }
+  function slideReady() {
+    for (const resolve of slideWaiters.splice(0)) resolve();
+  }
+  function caughtUp() {
+    catchingUp = false;
+    clearTimeout(catchUpTimer);
+    slideReady();
+  }
+
+  // Whether the player on screen has the deck's slides as they are now, in the same order, as far
+  // as can be told (live-edits-main.js): Present and edit takes it to a slide by its number.
+  async function sameSlides() {
+    const result = await check([]);
+    return !result?.shown?.moved;
   }
 
   // The slideshow ended: the copies go, and Slides' own player is as it was.
@@ -588,6 +649,7 @@
     if (gaveUp) stopped(gaveUp);
     gaveUp = null;
     filmstrip.disconnect();
+    caughtUp();
   }
 
   // ----- Telling the presenter -----
@@ -726,11 +788,17 @@
         attributes: true,
         attributeFilter: ['data-slides-companion-begun'],
       });
+      // Present and edit, shown over the slideshow and gone.
+      new MutationObserver(sync).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-slides-companion-present-edit-over'],
+      });
     });
   }
 
   // The player on screen, for the rest of the extension.
   globalThis.slidesCompanion ??= {};
   globalThis.slidesCompanion.slideshowFrame = shownPlayer;
+  globalThis.slidesCompanion.liveEdits = { catchUp, hint, sameSlides };
   globalThis.slidesCompanion.matchParagraphs = matchParagraphs;
 }

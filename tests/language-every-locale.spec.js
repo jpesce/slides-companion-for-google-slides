@@ -17,6 +17,7 @@ const SLIDES_CODE = {
   zh_TW: 'zh-TW',
 };
 const RIGHT_TO_LEFT = ['ar', 'he'];
+const MAC = process.platform === 'darwin';
 const locales = readLocales();
 const words = (locale) =>
   Object.fromEntries(Object.entries(locales[locale]).map(([key, entry]) => [key, resolve(entry)]));
@@ -101,6 +102,27 @@ for (const locale of Object.keys(locales).filter((locale) => locale !== 'en')) {
         await oneLine(item, slidesItem);
       await page.keyboard.press('Escape');
 
+      // Under Slideshow's arrow, for one who can edit the deck (the test browser can only view it,
+      // and Slides builds its Text box button only for an editor): Present and edit, with its keys.
+      await page.evaluate(() => {
+        const button = document.createElement('div');
+        button.id = 'textboxButton';
+        button.hidden = true;
+        document.body.append(button);
+      });
+      await page.locator('#punch-start-presentation-right').click();
+      const presentEdit = page.locator('.slides-companion-present-edit-menuitem');
+      await expect(presentEdit.locator('.goog-menuitem-label')).toHaveText(
+        text('presentEditMenuItem'),
+      );
+      await expect(presentEdit.locator('.goog-menuitem-accel')).toHaveText(
+        MAC
+          ? `⌘+${text('keyOption')}+${text('keyEnter')}`
+          : `${text('keyCtrl')}+${text('keyAlt')}+${text('keyEnter')}`,
+      );
+      await oneLine(presentEdit, presentEdit.locator('xpath=preceding-sibling::*[1]'));
+      await page.keyboard.press('Escape');
+
       // Settings: every feature's page, its name and the line under it inside its row, and nothing
       // wider than the dialog. Right to left, the list is on the right, as Slides lays out its own.
       const button = page.locator('.slides-companion-button');
@@ -171,6 +193,14 @@ for (const locale of Object.keys(locales).filter((locale) => locale !== 'en')) {
         );
       const caps = (key) => text(key).split(' ');
       expect(rows).toEqual([
+        [
+          text('shortcutPresentEdit'),
+          [
+            MAC
+              ? ['⌘', ...caps('dialogKeyOption'), ...caps('dialogKeyEnter')]
+              : [...caps('dialogKeyCtrl'), ...caps('dialogKeyAlt'), ...caps('dialogKeyEnter')],
+          ],
+        ],
         [text('shortcutSpotlight'), [caps('dialogKeySpace')]],
         [text('shortcutNextImage'), [[forward], text('shortcutOr'), ['↓']]],
         [text('shortcutPreviousImage'), [[back], text('shortcutOr'), ['↑']]],
