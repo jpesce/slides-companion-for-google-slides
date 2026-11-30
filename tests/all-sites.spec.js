@@ -22,11 +22,14 @@ const website = (show) => stage(show).locator('iframe.slides-companion-spotlight
 const site = (show) => stage(show).locator('.slides-companion-spotlight-site');
 const frameAt = (page, start) => page.frames().find((frame) => frame.url().startsWith(start));
 // The page's frame, by the name page.js knows it by (with which Back or Forward brought it there).
+// Google's home page, back from the browser's cache (the tests share one: fixtures.js), adds `?zx=`
+// and a time to its address, which is left out here.
 const shownIn = (page) => () =>
   page
     .frames()
     .find((frame) => frame.name().startsWith('slides-companion-page'))
-    ?.url();
+    ?.url()
+    .replace(/^(https:\/\/www\.google\.com\/)\?zx=\d+$/, '$1');
 const sessionRules = (serviceWorker) =>
   serviceWorker.evaluate(() => chrome.declarativeNetRequest.getSessionRules());
 

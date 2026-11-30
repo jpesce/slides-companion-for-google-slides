@@ -11,11 +11,24 @@ export const extensionPath = path.resolve(
   process.env.EXTENSION_PATH ?? 'extension',
 );
 
-// Our test deck. The test browser is signed out, so it must be shared as "Anyone with the link".
-// Override with TEST_DECK_URL.
-export const deckUrl =
+// Our test deck, and two copies of it, the same down to each slide's and element's id. Slides limits
+// how often each deck is opened, each on its own (see OPEN_GAP_MS), so each worker uses one, and
+// three decks let eight workers open them as fast as they need. The test browser is signed out, so
+// each must be shared as "Anyone with the link". Override with TEST_DECK_URL: one address, or
+// several separated by spaces. global-setup.js leaves out a copy that no longer matches the first.
+export const DECKS = (
+  process.env.TEST_DECKS ??
   process.env.TEST_DECK_URL ??
-  'https://docs.google.com/presentation/d/1XouicC310558IOk_VJ7uu55kxBO7TY-19suR998ONOo/edit';
+  [
+    'https://docs.google.com/presentation/d/1XouicC310558IOk_VJ7uu55kxBO7TY-19suR998ONOo/edit',
+    'https://docs.google.com/presentation/d/11B-LkygYNdaS62Ye3BpY-NsXWMrohZgk4Segs_BdOTI/edit',
+    'https://docs.google.com/presentation/d/1SCpUaWAtt_9C84FvgbEbsBizT2kFLuzx8do7X3Ktkp0/edit',
+  ].join(' ')
+)
+  .trim()
+  .split(/\s+/);
+// This worker's deck. Outside a worker (listing tests, `npm run chromium`), the first.
+export const deckUrl = DECKS[Number(process.env.TEST_PARALLEL_INDEX ?? 0) % DECKS.length];
 
 // The test deck, by what each slide and element is for: Slides' page ids. In the editor, an element's
 // id has `editor-` before it (`inEditor`); in a slideshow it's as it is here.
@@ -79,7 +92,7 @@ function extensionCopy({ allSites, englishOnly }) {
 
 // Slides' pages: the editor, and the slideshow, in its frame or a tab of its own.
 const SLIDES_PAGE =
-  /^https:\/\/docs\.google\.com\/presentation\/d\/[^/]+\/(edit|present|localpresent)\b/;
+  /^https:\/\/docs\.google\.com\/presentation\/d\/([^/]+)\/(edit|present|localpresent)\b/;
 
 // Opened too often in a short time, signed out, Slides limits the test deck, under a banner: "Some
 // tools may be unavailable due to the high number of accesses to this file", in Slides' language.
@@ -87,17 +100,20 @@ const SLIDES_PAGE =
 // every language), or with it, "Trying to connect…" and its Present button greyed out, and the limit
 // can come after the editor has loaded. Measured on 13 November 2026, opening the deck four at a time
 // in fresh browsers: the banner came after 52 opens in 3.2 minutes (16 a minute), and was gone 36
-// seconds later. A full run opens it about 240 times, so the opens take turns, across workers, one
-// every OPEN_GAP_MS (12 a minute), and a test that still meets the limit fails saying so.
+// seconds later. On 30 November 2026, two decks opened that way each took 48 opens, one while the
+// other was limited: the limit is each deck's own. A full run opens the decks about 240 times, so
+// each deck's opens take turns, across workers, one every OPEN_GAP_MS (12 a minute), and a test that
+// still meets the limit fails saying so.
 const OPEN_GAP_MS = 5_000;
 const LAST_OPEN = path.join(os.tmpdir(), 'slides-companion-test-deck-last-open');
 const DECK_LIMITED =
   'Slides limited the test deck: it was opened too often in a short time. Run this test again in ' +
   'a minute.';
 
-// How long until this open's turn, which it takes.
-async function turn() {
-  const lock = `${LAST_OPEN}.lock`;
+// How long until this open of `deck` (its id) has its turn, which it takes.
+async function turn(deck) {
+  const last = `${LAST_OPEN}-${deck}`;
+  const lock = `${last}.lock`;
   for (;;) {
     try {
       fs.mkdirSync(lock);
@@ -110,14 +126,14 @@ async function turn() {
     }
   }
   try {
-    let last = 0;
+    let lastAt = 0;
     try {
-      last = Number(fs.readFileSync(LAST_OPEN, 'utf8')) || 0;
+      lastAt = Number(fs.readFileSync(last, 'utf8')) || 0;
     } catch {
       // The first open.
     }
-    const at = Math.max(Date.now(), last + OPEN_GAP_MS);
-    fs.writeFileSync(LAST_OPEN, String(at));
+    const at = Math.max(Date.now(), lastAt + OPEN_GAP_MS);
+    fs.writeFileSync(last, String(at));
     return at - Date.now();
   } finally {
     fs.rmSync(lock, { recursive: true, force: true });
@@ -130,7 +146,8 @@ function takeTurns(page, testInfo) {
     const original = page[method].bind(page);
     page[method] = async (...args) => {
       const url = method === 'goto' ? args[0] : page.url();
-      const wait = SLIDES_PAGE.test(url) ? await turn() : 0;
+      const deck = String(url).match(SLIDES_PAGE)?.[1];
+      const wait = deck ? await turn(deck) : 0;
       if (wait > 0) {
         testInfo.setTimeout(testInfo.timeout + wait);
         await new Promise((resolve) => setTimeout(resolve, wait));
@@ -168,10 +185,19 @@ export const test = base.extend({
   settings: [{ liveEdits: 'off' }, { option: true }],
   context: async ({ headless, allSites, slidesLanguage, settings }, use, testInfo) => {
     const extension = extensionCopy({ allSites, englishOnly: !slidesLanguage });
+    // Every test gets a new browser and profile, but they share the HTTP cache, so Slides' scripts
+    // come from disk: the editor is ready in about 2 seconds instead of 6.5 (measured 30 November
+    // 2026). One cache per worker, since two Chromiums mustn't write to the same one at once; it
+    // stays between runs, and Slides names its scripts by version, so a new Slides is fetched anew.
+    const cache = path.join(os.tmpdir(), `slides-companion-http-cache-${testInfo.parallelIndex}`);
     const context = await chromium.launchPersistentContext('', {
       channel: 'chromium',
       headless,
-      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
+      args: [
+        `--disable-extensions-except=${extension}`,
+        `--load-extension=${extension}`,
+        `--disk-cache-dir=${cache}`,
+      ],
     });
     if (Object.keys(settings).length) {
       const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
@@ -215,9 +241,10 @@ export async function startSlideshow(context, { slide = SLIDES.images, viewport,
   await page.goto(slideUrl(slide));
   await page.locator('#punch-start-presentation-left').click();
   const show = page.frameLocator('iframe.punch-present-iframe');
+  // Slides loading its player, which can take over 5 seconds while eight tests load Slides at once.
   await expect(
     show.locator(`.punch-viewer-svgpage-svgcontainer > svg > g[id="${slide}"]`),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15_000 });
   await ready?.(show);
   return { page, show };
 }
