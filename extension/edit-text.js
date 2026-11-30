@@ -1032,7 +1032,8 @@
     ];
     // On Windows, ChromeOS and Linux, Alt and Shift with a letter, and Alt+/, open the editor's
     // menus (File, Edit, Search the menus). On a Mac, Option with a letter types one (é, ø).
-    const MAC = /Mac/.test(navigator.userAgentData?.platform ?? navigator.platform);
+    // "macOS" from userAgentData, "MacIntel" from the older navigator.platform.
+    const MAC = /mac/i.test(navigator.userAgentData?.platform || navigator.platform);
     // A letter key as Slides reads it, by its keyCode: with a keyboard in another script (Cyrillic,
     // Greek, Hebrew), ⌘Z or Ctrl+Z has `key` "я" but is still undo.
     const letter = (event) =>
