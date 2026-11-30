@@ -1209,9 +1209,11 @@ h2 {
   margin-top: var(--stack);
 }
 /* From a tablet up, two cards side by side. On a laptop the first three share a row and the last,
-   He never takes the stage, lies on its side across it: its words on the left, its picture on the
+   He never takes the stage, lies on its side across it: its picture on the left, its words on the
    right. The three in a row say about as much each; beside the last's longer words, the first two
-   had been left half empty. */
+   had been left half empty. Its picture is the right end of Slides' window, cut on its left: on the
+   left, it's cut where the card ends, as the others are (below), and the companion faces his
+   words. */
 @media (min-width: 734px) {
   .cells {
     grid-template-columns: 1fr 1fr;
@@ -1229,17 +1231,17 @@ h2 {
     padding-top: 0;
   }
   .cell.cell-last .art {
-    grid-area: 1 / 2 / -1 / 3;
+    grid-area: 1 / 1 / -1 / 2;
     align-self: end;
     margin-top: 24px;
     aspect-ratio: 495 / 176;
   }
   .cell.cell-last h3 {
-    grid-area: 2 / 1;
+    grid-area: 2 / 2;
     margin-top: 0;
   }
   .cell.cell-last p {
-    grid-area: 3 / 1;
+    grid-area: 3 / 2;
     max-width: 34em;
     margin-bottom: 0;
   }
