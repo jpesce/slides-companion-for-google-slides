@@ -4,10 +4,10 @@
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/image-spotlight-for-googl/habmkngfcidcchgmdpampgcbmnllkbhd" target="_blank"><img width="160" src="https://github.com/user-attachments/assets/b980234b-a7fa-4f31-82cb-61b7c5dcc85f" alt="Available in the Chrome Web Store"/></a>
+  <a href="https://chromewebstore.google.com/detail/slides-companion-timer-zo/habmkngfcidcchgmdpampgcbmnllkbhd" target="_blank"><img width="160" src="https://github.com/user-attachments/assets/b980234b-a7fa-4f31-82cb-61b7c5dcc85f" alt="Available in the Chrome Web Store"/></a>
 </p>
 
-Google Slides™ presentations, enhanced, for free. It's an extension for Chrome-based browsers that works on top of Slides' own slideshow, so your videos, animations and clicker keep working. Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/image-spotlight-for-googl/habmkngfcidcchgmdpampgcbmnllkbhd), and see what it does and what's new on [its website](https://slidescompanion.pesce.cc/).
+Google Slides™ presentations, enhanced, for free. It's an extension for Chrome-based browsers that works on top of Slides' own slideshow, so your videos, animations and clicker keep working. Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/slides-companion-timer-zo/habmkngfcidcchgmdpampgcbmnllkbhd), and see what it does and what's new on [its website](https://slidescompanion.pesce.cc/).
 
 https://github.com/user-attachments/assets/ec264cc1-df3a-48b8-a82a-06445b620273
 
@@ -38,7 +38,7 @@ Yes, he watches your mouse. 👀 Rather keep Slides exactly as Google made it? Y
 
 ## Getting started
 
-1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/image-spotlight-for-googl/habmkngfcidcchgmdpampgcbmnllkbhd).
+1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/slides-companion-timer-zo/habmkngfcidcchgmdpampgcbmnllkbhd).
 2. Open any Google Slides presentation.
 3. Present as usual: the tools are there when you need them.
 
@@ -46,7 +46,7 @@ Yes, he watches your mouse. 👀 Rather keep Slides exactly as Google made it? Y
 
 > [!NOTE]
 > This method is recommended only for developers and advanced users.<br/>
-> For the best experience, install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/image-spotlight-for-googl/habmkngfcidcchgmdpampgcbmnllkbhd).
+> For the best experience, install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/slides-companion-timer-zo/habmkngfcidcchgmdpampgcbmnllkbhd).
 
 Download a [release](https://github.com/jpesce/slides-companion-for-google-slides/releases), unzip it, and [load it as an unpacked extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 

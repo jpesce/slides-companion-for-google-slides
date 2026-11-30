@@ -90,7 +90,7 @@ After a new cut:
 
 1. Upload it to YouTube, Public or Unlisted (the store plays both), with the title "Slides Companion: Google Slides™ presentations, enhanced" and this description:
 
-   > Free tools for presenting in Google Slides™. See pictures up close, open links over your slide, zoom in, keep your drawings, count down in presenter view, float your notes on top, and edit the deck while it's on screen. https://chromewebstore.google.com/detail/image-spotlight-for-googl/habmkngfcidcchgmdpampgcbmnllkbhd
+   > Free tools for presenting in Google Slides™. See pictures up close, open links over your slide, zoom in, keep your drawings, count down in presenter view, float your notes on top, and edit the deck while it's on screen. https://chromewebstore.google.com/detail/slides-companion-timer-zo/habmkngfcidcchgmdpampgcbmnllkbhd
 
    For the thumbnail, use a frame of the title card where the companion's eyes are open. He blinks at 1.5 s, so 1.9 s works.
 
